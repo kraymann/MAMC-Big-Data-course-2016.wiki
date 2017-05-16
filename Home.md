@@ -1,6 +1,6 @@
 
 ***
-# Welcome to the MAMC-Big-Data-course-2016 wiki!
+# Welcome to the MAMC-Big-Data-course-2017 wiki!
 ## Qiime workflow
 ### Part 1: Sample dataset
 
@@ -99,6 +99,27 @@ _Check out what is inside join.py_
     * We will use split_libraries.py to quality filter the reads (PHRED score Q=20)
     * split_libraries.py is also used for demultiplexing the data but GSAF demultiplexes the data for us
     * To run split_libraries.py **on all files in the folder** you can use my personal csh script **(split_libraries.sh)**
-        * To change parameters you must edit this script (I used default parameters)
+        * If you use **split_libraries.sh** you must edit the csh script in order to change the parameters for the qiime script **split_libraries.py** 
+    * This script will create new folders called clean/ (e.g. **Sample_dataset/joined_reads/ 93_S114_L001_R1_001.fastq/clean**)
+    
+    Run my csh script split_libraries.sh
 
- 
+    <details> 
+
+    `csh split_libraries.sh`
+
+    </details>
+
+> **clean/** folders contain the filtered fasta file for each sample, a histogram file of the sequence distributions before filtering, and a summary of the filtering
+
+8. **Concatenate all the reads together into one fasta file**
+
+> This can be done in other ways but I created a csh and python script to extract and concatenate the files
+
+**csh extract_fastas.sh**
+
+* This script will move the seq.fna files out of the clean/ folders
+
+**python concat_fastas.py**
+
+* This script will concatenate all the **seq.fna** files into one fasta file which contains all the quality filtered sequences for all of the samples **Sample_dataset/concat.fna**
