@@ -2,14 +2,17 @@
 ***
 # Welcome to the MAMC-Big-Data-course-2017 wiki!
 ## Qiime workflow
+***
+
+
 ### Part 1: Sample dataset
 
 #### 1. Download **Sample_dataset/** folder from Google drives:  
 
 **Sample_dataset/** contains **concat_fastas.py**, **extract_fastas.sh**, **join.py**, **pick_params_97.txt**, **split_libraries.sh**, **97_otus_16S.fasta**, **consensus_taxonomy_all_levels.txt**, and the folder **reads/**
 
-Click here to read a description of each of the files
-
+Click on details to read a description of each of the files:
+    
 <details>
 
 **join.py** (my personal **python** script that goes into each sample folder and runs the **qiime** script **join_paired_ends.py** in a loop)
@@ -27,77 +30,93 @@ Click here to read a description of each of the files
 **consensus_taxonomy_all_levels.txt** (this is the 16S 97% reference taxonomy file downloaded from **Silva**)
 
 </details>
+*
 
 The **reads/** folder :contains fastq sequence files downloaded from the Genome Sequencing Facility at UT (GSAF)
 *  Illumina MiSeq 2X250: paired end reads
-> Note: This is only a small subsample to show you how to process the reads in Qiime. In some cases you might have to demultiplex your samples. In Qiime, this is done with split_libraries.py (see Step 7 and instructions @ http://qiime.org/scripts/split_libraries_fastq.html)
 
-2. Use terminal to go into **Sample_dataset/** folder
+> NOTE: This is only a small subsample to show you how to process the reads in Qiime. In some cases you might have to demultiplex your samples. In Qiime, this is done with split_libraries.py (see Step 7 and instructions @ http://qiime.org/scripts/split_libraries_fastq.html)
 
-    <details> 
+#### 2. Use terminal to go into **Sample_dataset/** folder
 
-    `cd Desktop/`
+Click details for cheats:
 
-    `cd Sample_dataset/`
+<details> 
 
-    </details>
+The terminal can be found in the **Applications/utilities** folder
+open it and enter the following command lines:
+ 
+`cd`
+
+`cd Desktop/`
+
+`cd Sample_dataset/`
+
+</details>
 
 
-3. Make folders **forward/** and **reverse/** inside the **reads/** folder
+#### 3. Make folders **forward/** and **reverse/** inside the **reads/** folder
 
-    <details> 
+Click details for cheats:
+<details> 
     
-    `cd reads/`
+`cd reads/`
     
-    `mkdir forward`
+`mkdir forward`
     
-    `mkdir reverse`
+`mkdir reverse`
 
-    </details>
+</details>
 
-4. Move the forward and reverse reads into the folders **forward/** and **reverse/**, respectively
+#### 4. Move the forward and reverse reads into the folders **forward/** and **reverse/**, respectively
 
-    <details> 
+Click details for cheats:
+<details> 
 
-    `mv *_R1_001.fastq forward/`
+`mv *_R1_001.fastq forward/`
 
-    `mv *_R2_001.fastq reverse/`
+`mv *_R2_001.fastq reverse/`
 
-    </details>
+</details>
 
-5. Go back to the main folder **Sample_dataset/** and launch **macqiime**
+#### 5. Go back to the main folder **Sample_dataset/** and launch `macqiime`
 
-    <details> 
+**You can find all qiime scripts @ http://qiime.org/scripts/**
 
-    `cd ../`
+Click details for cheats:
+<details> 
 
-    `macqiime`
+`cd ../`
 
-    </details>
+`macqiime`
 
-* You can find all qiime scripts @ http://qiime.org/scripts/
+</details>
+*
 
-6. **Join the paired ends (forward and reverse)**
+#### 6. Join the paired ends (forward and reverse)
 
-    * **join_paired_ends.py** [options]
-    * See options @ http://qiime.org/scripts/join_paired_ends.html
-        * We will use default options
-        * `join_paired_ends.py -f <forward_read_file> -r <reverse_read_file> -o <output_directory>`
-            * **NOTE:** You might not want to use default options on your own dataset!!
+* **join_paired_ends.py** [options]
+* See options @ http://qiime.org/scripts/join_paired_ends.html
+    * We will use default options
+    * `join_paired_ends.py -f <forward_read_file> -r <reverse_read_file> -o <output_directory>`
+        
+        * **NOTE:** You might not want to use default options on your own dataset!!
     * You can individually join each of the forward and reverse reads. This is feasible with only a few samples. However, if you have hundreds of samples it would be more efficient to find another way........so.... 
         * If you want to join all individual files at once you can use my personal python script to run a loop on the files **(join.py)**
         * Or, of course, you could write your own script to do this
 
     Run python script join.py
     
-    Cheat:
+    Click details for cheats:
     <details> 
 
     `python join.py`
+    
+    > This will create a folder called **joined_reads/** which will be located in the folder **Sample_dataset/**
 
     </details>
 
-> This will create a folder called **joined_reads/** which will be located in the folder **Sample_dataset/**
+
 
 _Check out what's is inside join.py_
    
@@ -117,35 +136,41 @@ _Check out what's is inside join.py_
 
 </details>
 
-7. **Quality filter the reads (PHRED score)**
+#### 7. Quality filter the reads
 
-    * **split_libraries.py** [options]
-    * See options @ http://qiime.org/scripts/split_libraries_fastq.html
-    * We will quality filter the reads using min PHRED score Q20 (-q 19) **NOT DEFAULT**
-        * `split_libraries_fastq.py -i <input_fastq> -q 19 -o <output_directory> --barcode_type 'not-barcoded'`
-    * **split_libraries.py** is also used for demultiplexing the data but GSAF demultiplexes the data for us
-    * To run split_libraries.py **on all files in the folder** you can use my personal csh script **(split_libraries.sh)**
-    * If you use **split_libraries.sh** you must edit the **csh** script in order to change the parameters for the **qiime** script **split_libraries.py** 
+* **split_libraries.py** [options]
+* See options @ http://qiime.org/scripts/split_libraries_fastq.html
+* We will quality filter the reads using min PHRED score Q20 (-q 19) **NOT DEFAULT**
+    * `split_libraries_fastq.py -i <input_fastq> -q 19 -o <output_directory> --barcode_type 'not-barcoded'`
 
-> PLEASE TAKE A LOOK AT THESE OPTIONS!!! WE ARE USING DEFAULT OPTIONS AND NOT UTILIZING ALL THE FUNCTIONS OF THIS PROGRAM! YOU MAY NEED TO CHANGE OPTIONS OR ADD PARAMETERS FOR YOUR OWN DATASETS! ESPECIALLY IF YOUR READS ARE NOT DEMULTIPLEXED!
+* **split_libraries.py** is also used for demultiplexing the data but GSAF demultiplexes the data for us
+* To run **split_libraries.py** on **all files** in the folder you can use my personal csh script **(split_libraries.sh)**
+* If you use **split_libraries.sh** you must edit the **csh** script in order to change the parameters for the **qiime** script **split_libraries.py** 
+
+> **NOTE: PLEASE TAKE A LOOK AT THESE OPTIONS!!! WE ARE USING DEFAULT OPTIONS AND NOT UTILIZING ALL THE FUNCTIONS OF THIS PROGRAM! YOU MAY NEED TO CHANGE OPTIONS OR ADD PARAMETERS FOR YOUR OWN DATASETS! ESPECIALLY IF YOUR READS ARE NOT DEMULTIPLEXED!**
     
 Run my **csh** script **split_libraries.sh**
 
-Cheat:
+Click details for cheats:
 
 <details> 
 
 `csh split_libraries.sh`
 
+> * This script will create new folders called **clean/** (e.g. **Sample_dataset/joined_reads/93_S114_L001_R1_001.fastq/clean**)
+> * The **clean/** folders contain the filtered fasta file for each sample, a histogram file of the sequence distributions before filtering, and a summary of the filtering.
+
 </details>
-    
-* This script will create new folders called **clean/** (e.g. **Sample_dataset/joined_reads/93_S114_L001_R1_001.fastq/clean**)
+*    
 
-> Note: The **clean/** folders contain the filtered fasta file for each sample, a histogram file of the sequence distributions before filtering, and a summary of the filtering.
-
-8. **Concatenate all the reads together into one fasta file**
+#### 8. Concatenate all the reads together into one fasta file
 
 > NOTE: This can be done in other ways but I created a **csh** and **python** script to extract and concatenate the files. You might prefer to write your own scripts for these steps. 
+
+First run **extract_fastas.sh** and then run **concat_fastas.py**
+
+Click on details for cheats:
+<details>
 
 `csh extract_fastas.sh`
 
@@ -155,7 +180,10 @@ Cheat:
 
 * This script will concatenate all the **seq.fna** files into one fasta file which contains all the quality filtered sequences for all of the samples **Sample_dataset/concat.fna**
 
-_Check out what's is inside **concat_fastas.py**_
+</details>
+*
+
+_Click details to check out what's is inside **concat_fastas.py**_
  
 <details> 
     
@@ -186,10 +214,12 @@ _Check out what's is inside **concat_fastas.py**_
 h.close()
 
 </details>
+*
 
-_Check out what's is inside **extract_fastas.sh**_
+_Click details to check out what's is inside **extract_fastas.sh**_
 
 <details> 
+
 `cd joined_reads/`
 
 `set folder = '*.fastq'`
@@ -217,34 +247,35 @@ _Check out what's is inside **extract_fastas.sh**_
 `end`
 
 </details>
+*
 
+#### 9. Remove chimeric sequences (runtime ~2 min)
 
-9. **Remove chimeric sequences (runtime ~2 min)**
-
-    * **identify_chimeric_seqs.py** [options]
-    * See options @ http://qiime.org/scripts/identify_chimeric_seqs.html
-    * Must have a reference database (e.g. **Silva** or **GreenGenes**)
-        * http://greengenes.secondgenome.com/downloads
-        * http://www.arb-silva.de/download/archive/qiime/
-            * We are using the **Silva** 16S database
-    * There are many different methods for removing chimeras but we will use the **USEARCH** method (**usearch6.1** must be installed and renamed **usearch61** for this program to work)
-        * We have already installed usearch for you and renamed it
+* **identify_chimeric_seqs.py** [options]
+* See options @ http://qiime.org/scripts/identify_chimeric_seqs.html
+* Must have a reference database (e.g. **Silva** or **GreenGenes**)
+    * http://greengenes.secondgenome.com/downloads
+    * http://www.arb-silva.de/download/archive/qiime/
+        * We are using the **Silva** 16S database
+* There are many different methods for removing chimeras but we will use the **USEARCH** method (**usearch6.1** must be installed and renamed **usearch61** for this program to work)
+    * We have already installed usearch for you and renamed it
 
 Command line:
 
 `identify_chimeric_seqs.py -i <input_file> -m <method> -o <output_folder> -r <reference_database>`
 
-Cheat:
+Click details for cheats:
 <details>
 
 `identify_chimeric_seqs.py -i concat.fna -m usearch61 -o checked_chimeras/ -r 97_otus_16S.fasta`
 
 </details>
+*
 
-10. **Filter the concatenated fasta to remove all identified chimeric sequences**
-    * **filter_fasta.py** [options]      
-    * See options @ http://qiime.org/scripts/filter_fasta.html
-    * Instructions on chimera checking can be found here: http://qiime.org/tutorials/chimera_checking.html
+#### 10. Filter the concatenated fasta to remove all identified chimeric sequences
+* **filter_fasta.py** [options]      
+* See options @ http://qiime.org/scripts/filter_fasta.html
+* Instructions on chimera checking can be found here: http://qiime.org/tutorials/chimera_checking.html
 
 Command line:
 
@@ -252,7 +283,7 @@ Command line:
 
 > NOTE: DO NOT FORGET THE **-n**. It tells the script that the list of sequence identifiers you provided with **-s** need to be **REMOVED** not maintained
 
-Cheat:
+Click details for cheats:
 
 <details>
 
@@ -261,15 +292,16 @@ Cheat:
 * produces the filtered fasta file **Sample_dataset/seqs_chimeras_filtered.fna**
 
 </details>
+*
 
-> Note: There are many other programs for filtering chimeras (see class slides)
+> NOTE: There are many other programs for filtering chimeras (see class slides)
 
-11. **Pick OTUs (runtime ~ 5 min)**
-    * To learn about the different OTU picking strategies you can go to http://qiime.org/tutorials/otu_picking.html
-    * With open reference and closed reference OTU picking you need to use a reference database (e.g. **Greengenes**, **RDP**, or **Silva**)
-    * We will use **open reference** OTU picking in Qiime with **UCLUST** using the **Silva** database
-        * **pick_open_reference_otus.py** [options]
-        * See options @ http://qiime.org/scripts/pick_open_reference_otus.html
+#### 11. Pick OTUs (runtime ~ 5 min)
+* To learn about the different OTU picking strategies you can go to http://qiime.org/tutorials/otu_picking.html
+* With open reference and closed reference OTU picking you need to use a reference database (e.g. **Greengenes**, **RDP**, or **Silva**)
+* We will use **open reference** OTU picking in Qiime with **UCLUST** using the **Silva** database
+    * **pick_open_reference_otus.py** [options]
+    * See options @ http://qiime.org/scripts/pick_open_reference_otus.html
 
 Run **pick_open_reference_otus.py**
 
@@ -277,15 +309,16 @@ Command line:
 
 `pick_open_reference_otus.py -i <input_fasta> -o <output_directory> -r <reference_database> -p <parameters_file>`
 
-Cheat:
+Click details for cheats:
 
 <details>
 
 `pick_open_reference_otus.py -i seqs_chimeras_filtered.fna -o OTUs_97 -r 97_otus_16S.fasta -p pick_params_97.txt`
 
 </details>
+*
 
-> **Qiime default clustering method is UCLUST** 
+> **NOTE: Qiime default clustering method is UCLUST** 
 
 > **UCLUST may not be the best clustering method (see class slides)**
 
@@ -303,6 +336,7 @@ Cheat:
         * Several .biom files
         * **otu_table_mc2_w_tax_no_pynast_failures.biom** should be used for all subsequent analyses
             * See info on biom files @ http://qiime.org/tutorials/working_with_biom_tables.html
+*****
 
 ### Part 2: Analyzing an empirical dataset
 
@@ -310,11 +344,11 @@ Cheat:
 
 Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S rDNA
 
-* Because this dataset it much larger we have provided you with the biom table following OTU picking **Step 11**
+* Because this dataset it much larger we have provided you with files following OTU picking **Step 11**
 
 In **Apes/** folder you should have the files **sample_map.txt**, **rep_set.tre**, **rep_set.fna**, **97_otus_16S.fasta**, **sorted_list.txt**, **pick_params_97.txt** and **otu_table.biom**
 
-Click here to see information about files:
+Click details to see information about files:
 <details>
 
 **sample_map.txt** (This is a mapping file that contains the metadata for our samples. For your own data you will have to create this file yourselves)
@@ -331,11 +365,15 @@ Click here to see information about files:
 **otu_table.biom** (This is the biom file from **pick_open_reference_otus.py**)
 
 </details>
+*
 
 * **otu_table.biom** was originally called **otu_table_mc2_w_tax_no_pynast_failures.biom** but I renamed it because that’s a very long file name!
 * Remember **otu_table_mc2_w_tax_no_pynast_failures.biom** is the file you obtain from **pick_open_reference_otus.py** that you want to use for subsequent analyses
 
 Use the terminal to go into the **Apes/** folder and launch **macqiime**
+
+Click details for cheats:
+
 <details>
 
 `cd`
@@ -347,8 +385,9 @@ Use the terminal to go into the **Apes/** folder and launch **macqiime**
 `macqiime`
 
 </details>
+*
 
-12. **Summarize the biom table to get information about the samples**
+#### 12. Summarize the biom table to get information about the samples
 
 * **biom summarize-table** [options]
 * Examples @ http://biom-format.org/documentation/summarizing_biom_tables.html
@@ -357,7 +396,8 @@ Command line:
 
 `biom summarize-table -i <input_biom_file> -o <output_txt_file>`
 
-Cheat:
+Click details for cheats:
+
 <details>
 
 `biom summarize-table -i otu_table.biom -o otu_table_sum.txt`
@@ -365,17 +405,17 @@ Cheat:
 * Creates a file **Apes/otu_table_sum.txt**
 
 </details>
+*
 
 Open the text file and look at the information
 
 > Note: Every time you make a new biom table you will want to summarize it so you can check for changes
 
-13. **Remove any sequences coming from contamination (i.e. mitochondrial or chloroplasts) as well as any unassigned reads and summarize the filtered biom file**
-
-> Note: Unassigned reads are reads that did not match to Bacteria or Archaea, and mitochondrial and chloroplast reads are contamination from animals or plants
-
+#### 13. Remove any sequences coming from contamination (i.e. mitochondrial or chloroplasts) as well as any unassigned reads
 * **filter_taxa_from_otu_table.py** [options]
 * See options @ http://qiime.org/scripts/filter_taxa_from_otu_table.html
+
+> **NOTE: Silva database has different format for naming taxa than the Qiime default (example: D_0__Bacteria;D_1__Proteobacteria;D_2__Alphaproteobacteria;D_3__Rickettsiales;D_4__Mitochondria)**
 
 Command line: 
 
@@ -389,25 +429,26 @@ Cheat:
 * Produces a new biom table **Apes/otu_table_taxa_filtered.biom**
 
 </details>
+*
 
-14. **Summarize the filtered biom file**
+#### 14. Summarize the filtered biom file
 
 Command line:
 
 `biom summarize-table -i <input_biom_file> -o <output_txt_file>`
 
-Cheat:
+Click details for cheats:
 <details>
 
 `biom summarize-table -i otu_table_taxa_filtered.biom -o otu_table_taxa_filtered_sum.txt`
 
 </details>
+*
 
 Open the original and the new summarized biom text files and compare them
 * You should see a difference in number of observations and the total counts
 
-15. **Remove low abundance sequences (avoid sequencing errors)**
-
+#### 15. Remove low abundance sequences (avoid sequencing errors)
 * **filter_otus_from_otu_table.py** [options]  
 * See options @ http://qiime.org/scripts/filter_otus_from_otu_table.html
 
@@ -417,28 +458,58 @@ Command line:
 
 * Produces a new filtered biom table
 
-Cheat:
+Click details for cheats:
 
 <details>
 
 `filter_otus_from_otu_table.py -i otu_table_taxa_filtered.biom -n 10 -o otu_table_taxa_otus_filtered.biom`
 
 </details>
+*
 
-16. **Summarize the filtered biom table**
+#### 16. **Summarize the filtered biom table**
 
 Command line:
 
 `biom summarize-table -i <input_biom_file> -o <output_txt_file>`
 
-Cheat:
+Click details for cheats:
 
 <details>
 
 `biom summarize-table -i otu_table_taxa_otus_filtered.biom -o otu_table_taxa_otus_filtered_sum.txt`
 
 </details>
+*
 
 Open the original and the new summarized biom text files and compare them
 * You should see a difference in number of observations and the total counts
 
+#### 17. Rarify the samples to multiple read depths (runtime ~ 2min)
+* **multiple_rarefactions.py** [options]
+* See options @ http://qiime.org/scripts/multiple_rarefactions.html
+
+Command Line:
+
+`multiple_rarefactions.py -i <input_biom> -m <#> -x <#> -s <#> -n <#> -o <output_directory>`
+
+Click details for cheats:
+<details>
+
+`multiple_rarefactions.py -i otu_table_taxa_otus_filtered.biom -m 0 -x 20000 -s 1000 -n 5 -o rare_0-20000/`
+
+> * Creates a folder Apes/rare_0_20000/ with all the rarified steps
+
+</details>
+*
+
+#### 18. Calculate alpha diversity metrics on multiple rarefactions (runtime ~ 2min)
+* **alpha_diversity.py** [options]
+* See options @ http://qiime.org/scripts/alpha_diversity.html
+    * We will calculate alpha diversity using the following metrics: **observed otus**, **chao1**, **Faith’s phylogenetic distance (PD_whole_tree)**, and **Shannon’s H**
+
+Command line:
+
+alpha_diversity.py -i rare_0-20000/ -o alpha_rare/ -t rep_set.tre -m observed_otus,chao1,PD_whole_tree,shannon
+
+`alpha_diversity.py -i rare_0-20000/ -o alpha_rare/ -t rep_set.tre -m observed_otus,chao1,PD_whole_tree,shannon`
