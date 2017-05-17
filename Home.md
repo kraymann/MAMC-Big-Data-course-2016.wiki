@@ -28,8 +28,8 @@ Click here to read a description of each of the files
 
 </details>
 
-The **reads/** folder :contains files downloaded from GSAF
-*  forward and reverse reads
+The **reads/** folder :contains fastq sequence files downloaded from the Genome Sequencing Facility at UT (GSAF)
+*  Illumina MiSeq 2X250: paired end reads
 > Note: This is only a small subsample to show you how to process the reads in Qiime. In some cases you might have to demultiplex your samples. In Qiime, this is done with split_libraries.py (see Step 7 and instructions @ http://qiime.org/scripts/split_libraries_fastq.html)
 
 2. Use terminal to go into **Sample_dataset/** folder
@@ -85,11 +85,12 @@ The **reads/** folder :contains files downloaded from GSAF
         * `join_paired_ends.py -f <forward_read_file> -r <reverse_read_file> -o <output_directory>`
             * **NOTE:** You might not want to use default options on your own dataset!!
     * You can individually join each of the forward and reverse reads. This is feasible with only a few samples. However, if you have hundreds of samples it would be more efficient to find another way........so.... 
-        * If you want to join all individual files at once we can use my personal python script to run a loop on the files **(join.py)**
+        * If you want to join all individual files at once you can use my personal python script to run a loop on the files **(join.py)**
         * Or, of course, you could write your own script to do this
 
     Run python script join.py
-
+    
+    Cheat:
     <details> 
 
     `python join.py`
@@ -130,6 +131,8 @@ _Check out what's is inside join.py_
     
 Run my **csh** script **split_libraries.sh**
 
+Cheat:
+
 <details> 
 
 `csh split_libraries.sh`
@@ -144,11 +147,11 @@ Run my **csh** script **split_libraries.sh**
 
 > NOTE: This can be done in other ways but I created a **csh** and **python** script to extract and concatenate the files. You might prefer to write your own scripts for these steps. 
 
-**csh extract_fastas.sh**
+`csh extract_fastas.sh`
 
 * This script will move the seq.fna files out of the clean/ folders
 
-**python concat_fastas.py**
+`python concat_fastas.py`
 
 * This script will concatenate all the **seq.fna** files into one fasta file which contains all the quality filtered sequences for all of the samples **Sample_dataset/concat.fna**
 
@@ -255,9 +258,9 @@ Cheat:
 
 `filter_fasta.py -f concat.fna  -s checked_chimeras/chimeras.txt -n -o seqs_chimeras_filtered.fna`
 
-</details>
-
 * produces the filtered fasta file **Sample_dataset/seqs_chimeras_filtered.fna**
+
+</details>
 
 > Note: There are many other programs for filtering chimeras (see class slides)
 
@@ -267,6 +270,7 @@ Cheat:
     * We will use **open reference** OTU picking in Qiime with **UCLUST** using the **Silva** database
         * **pick_open_reference_otus.py** [options]
         * See options @ http://qiime.org/scripts/pick_open_reference_otus.html
+
 Run **pick_open_reference_otus.py**
 
 Command line:
@@ -281,7 +285,7 @@ Cheat:
 
 </details>
 
-> **Qiime default clustering method is uclust** 
+> **Qiime default clustering method is UCLUST** 
 
 > **UCLUST may not be the best clustering method (see class slides)**
 
@@ -292,26 +296,43 @@ Cheat:
 * Output files from open reference OTU picking
     * Folder **OTUs_97/**
         * Folders with OTU picking steps
-        * Folder with taxonomic assignments (uclust_assigned_taxonomy)
-            * Used Silva database for taxonomic assignment (see parameters file pick_params_97.txt)
-        * Folder with pynast aligned sequences (pynast_aligned_seqs)
-        * Alignments are of representative sequences (1 rep. per OTU)
+        * Folder with taxonomic assignments **(uclust_assigned_taxonomy)**
+            * Used **Silva** database for taxonomic assignment (see **parameters file pick_params_97.txt**)
+        * Folder with pynast aligned sequences **(pynast_aligned_seqs)**
+        * Alignments of representative sequences (1 representative sequence per OTU)
         * Several .biom files
-        * otu_table_mc2_w_tax_no_pynast_failures.biom should be used for all subsequent analyses
-        * See info on biom files @ http://qiime.org/tutorials/working_with_biom_tables.html
+        * **otu_table_mc2_w_tax_no_pynast_failures.biom** should be used for all subsequent analyses
+            * See info on biom files @ http://qiime.org/tutorials/working_with_biom_tables.html
 
 ### Part 2: Analyzing an empirical dataset
 
-#### Download Apes/ folder from Google drives: 
+#### Download **Apes/** folder from Google drives: 
 
-Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S
+Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S rDNA
 
 * Because this dataset it much larger we have provided you with the biom table following OTU picking **Step 11**
 
 In **Apes/** folder you should have the files **sample_map.txt**, **rep_set.tre**, **rep_set.fna**, **97_otus_16S.fasta**, **sorted_list.txt**, **pick_params_97.txt** and **otu_table.biom**
 
-* **otu_table.biom** was originally called **otu_table_mc2_w_tax_no_pynast_failures.biom** but I renamed it because that’s a very long file name!
+Click here to see information about files:
+<details>
 
+**sample_map.txt** (This is a mapping file that contains the metadata for our samples. For your own data you will have to create this file yourselves)
+
+**rep_set.tre** (This is a tree of the representive OTUs generated from **pick_open_reference_otus.py**)
+
+**rep_set.fna** (This is an alignment of the representative OTUs generated from **pick_open_reference_otus.py**)
+
+**97_otus_16S.fasta** (This is the **Silva** 16S reference database)
+
+**sorted_list.txt** (This is a text file with the names of our samples in the order we want them to be displayed in figures. If you do not sort your samples they will be randomly located in the plots)
+
+**pick_params_97.txt** (This is the parameter file that is required if you want to change the default parameters for some of the qiime scripts)
+**otu_table.biom** (This is the biom file from **pick_open_reference_otus.py**)
+
+</details>
+
+* **otu_table.biom** was originally called **otu_table_mc2_w_tax_no_pynast_failures.biom** but I renamed it because that’s a very long file name!
 * Remember **otu_table_mc2_w_tax_no_pynast_failures.biom** is the file you obtain from **pick_open_reference_otus.py** that you want to use for subsequent analyses
 
 Use the terminal to go into the **Apes/** folder and launch **macqiime**
@@ -330,44 +351,94 @@ Use the terminal to go into the **Apes/** folder and launch **macqiime**
 12. **Summarize the biom table to get information about the samples**
 
 * **biom summarize-table** [options]
-
 * Examples @ http://biom-format.org/documentation/summarizing_biom_tables.html
 
 Command line: 
 
+`biom summarize-table -i <input_biom_file> -o <output_txt_file>`
+
+Cheat:
+<details>
+
 `biom summarize-table -i otu_table.biom -o otu_table_sum.txt`
 
-* Creates a file Apes/otu_table_sum.txt
-    * Open otu_table_sum.txt and look at the information
+* Creates a file **Apes/otu_table_sum.txt**
 
-> Note: Every time you make a new biom table (e.g. Steps 13 & 14) you will want to summarize it so you can check for changes
+</details>
+
+Open the text file and look at the information
+
+> Note: Every time you make a new biom table you will want to summarize it so you can check for changes
 
 13. **Remove any sequences coming from contamination (i.e. mitochondrial or chloroplasts) as well as any unassigned reads and summarize the filtered biom file**
 
 > Note: Unassigned reads are reads that did not match to Bacteria or Archaea, and mitochondrial and chloroplast reads are contamination from animals or plants
 
 * **filter_taxa_from_otu_table.py** [options]
-
 * See options @ http://qiime.org/scripts/filter_taxa_from_otu_table.html
 
 Command line: 
+
+`filter_taxa_from_otu_table.py -i <input_biom> -o <output_biom> -n <comma,separated,list,of,taxa,to,discard>`
+
+Cheat:
+<details>
 
 `filter_taxa_from_otu_table.py -i otu_table.biom -o otu_table_taxa_filtered.biom -n Unassigned, D_2__Chloroplast, D_4__Mitochondria`
 
 * Produces a new biom table **Apes/otu_table_taxa_filtered.biom**
 
-Now summarize the filtered biom file
+</details>
+
+14. **Summarize the filtered biom file**
+
+Command line:
+
+`biom summarize-table -i <input_biom_file> -o <output_txt_file>`
+
+Cheat:
 <details>
 
 `biom summarize-table -i otu_table_taxa_filtered.biom -o otu_table_taxa_filtered_sum.txt`
 
 </details>
 
-* Open **otu_table_sum.txt** & **otu_table_taxa_filtered_sum.txt** and compare
-    * You should see a difference in number of observations and the total counts
+Open the original and the new summarized biom text files and compare them
+* You should see a difference in number of observations and the total counts
 
+15. **Remove low abundance sequences (avoid sequencing errors)**
 
+* **filter_otus_from_otu_table.py** [options]  
+* See options @ http://qiime.org/scripts/filter_otus_from_otu_table.html
 
+Command line:
 
+`filter_otus_from_otu_table.py -i <input_biom> -n <#> -o <output_biom>`
 
+* Produces a new filtered biom table
+
+Cheat:
+
+<details>
+
+`filter_otus_from_otu_table.py -i otu_table_taxa_filtered.biom -n 10 -o otu_table_taxa_otus_filtered.biom`
+
+</details>
+
+16. **Summarize the filtered biom table**
+
+Command line:
+
+`biom summarize-table -i <input_biom_file> -o <output_txt_file>`
+
+Cheat:
+
+<details>
+
+`biom summarize-table -i otu_table_taxa_otus_filtered.biom -o otu_table_taxa_otus_filtered_sum.txt`
+
+</details>
+
+Open the original and the new summarized biom text files and compare them
+* You should see a difference in number of observations and the total counts
 
