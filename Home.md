@@ -6,11 +6,31 @@
 
 #### 1. Download **Sample_dataset/** folder from Google drives:  
 
-> Sample_dataset/ also contains **concat_fastas.py**, **extract_fastas.sh**, **join.py**, **pick_params_97.txt**, **split_libraries.sh**, **97_otus_16S.fasta**, **consensus_taxonomy_all_levels.txt**, and the folder **reads/**
+**Sample_dataset/** contains **concat_fastas.py**, **extract_fastas.sh**, **join.py**, **pick_params_97.txt**, **split_libraries.sh**, **97_otus_16S.fasta**, **consensus_taxonomy_all_levels.txt**, and the folder **reads/**
 
-* The **reads/** folder :contains files downloaded from GSAF
-    *  forward and reverse reads + barcodes
-> This is only a small subsample to show you how to process the reads
+Click here to read a description of each of the files
+
+<details>
+
+**join.py** (my personal **python** script that goes into each sample folder and runs the **qiime** script **join_paired_ends.py** in a loop)
+
+**split_libraries.sh** (my personal **csh** script that runs the qiime script split_libraries.py in a loop)
+
+**extract_fastas.sh** (my personal **csh** script that extracts all the cleaned fasta files from the individual sample folders)
+
+**concat_fastas.py** (my personal **python** script that concatenates all the individual fasta files into one large file)
+
+**pick_params_97.txt** (file that I created to specify parameters- this is required if you want to change default parameters for some of the **qiime** scripts)
+
+**97_otus_16S.fasta** (this is the 16S 97% reference database downloaded from **Silva**)
+
+**consensus_taxonomy_all_levels.txt** (this is the 16S 97% reference taxonomy file downloaded from **Silva**)
+
+</details>
+
+The **reads/** folder :contains files downloaded from GSAF
+*  forward and reverse reads
+> Note: This is only a small subsample to show you how to process the reads in Qiime. In some cases you might have to demultiplex your samples. In Qiime, this is done with split_libraries.py (see Step 7 and instructions @ http://qiime.org/scripts/split_libraries_fastq.html)
 
 2. Use terminal to go into **Sample_dataset/** folder
 
@@ -62,7 +82,11 @@
     * **join_paired_ends.py** [options]
     * See options @ http://qiime.org/scripts/join_paired_ends.html
         * We will use default options
-    * To join all individual files at once we can use my personal python script to run a loop on the files **(join.py)**
+        * `join_paired_ends.py -f <forward_read_file> -r <reverse_read_file> -o <output_directory>`
+            * **NOTE:** You might not want to use default options on your own dataset!!
+    * You can individually join each of the forward and reverse reads. This is feasible with only a few samples. However, if you have hundreds of samples it would be more efficient to find another way........so.... 
+        * If you want to join all individual files at once we can use my personal python script to run a loop on the files **(join.py)**
+        * Or, of course, you could write your own script to do this
 
     Run python script join.py
 
@@ -72,9 +96,9 @@
 
     </details>
 
-> This will create a folder called joined_reads/ which will be located in the folder Sample_dataset/
+> This will create a folder called **joined_reads/** which will be located in the folder **Sample_dataset/**
 
-_Check out what is inside join.py_
+_Check out what's is inside join.py_
    
 <details> 
 
@@ -95,26 +119,30 @@ _Check out what is inside join.py_
 7. **Quality filter the reads (PHRED score)**
 
     * **split_libraries.py** [options]
-    * Can look at options @ http://qiime.org/scripts/split_libraries_fastq.html
-    * We will use split_libraries.py to quality filter the reads (PHRED score Q=20)
-    * split_libraries.py is also used for demultiplexing the data but GSAF demultiplexes the data for us
+    * See options @ http://qiime.org/scripts/split_libraries_fastq.html
+    * We will quality filter the reads using min PHRED score Q20 (-q 19) **NOT DEFAULT**
+        * `split_libraries_fastq.py -i <input_fastq> -q 19 -o <output_directory> --barcode_type 'not-barcoded'`
+    * **split_libraries.py** is also used for demultiplexing the data but GSAF demultiplexes the data for us
     * To run split_libraries.py **on all files in the folder** you can use my personal csh script **(split_libraries.sh)**
-        * If you use **split_libraries.sh** you must edit the csh script in order to change the parameters for the qiime script **split_libraries.py** 
-    * This script will create new folders called clean/ (e.g. **Sample_dataset/joined_reads/ 93_S114_L001_R1_001.fastq/clean**)
+    * If you use **split_libraries.sh** you must edit the **csh** script in order to change the parameters for the **qiime** script **split_libraries.py** 
+
+> PLEASE TAKE A LOOK AT THESE OPTIONS!!! WE ARE USING DEFAULT OPTIONS AND NOT UTILIZING ALL THE FUNCTIONS OF THIS PROGRAM! YOU MAY NEED TO CHANGE OPTIONS OR ADD PARAMETERS FOR YOUR OWN DATASETS! ESPECIALLY IF YOUR READS ARE NOT DEMULTIPLEXED!
     
-    Run my csh script split_libraries.sh
+Run my **csh** script **split_libraries.sh**
 
-    <details> 
+<details> 
 
-    `csh split_libraries.sh`
+`csh split_libraries.sh`
 
-    </details>
+</details>
+    
+* This script will create new folders called **clean/** (e.g. **Sample_dataset/joined_reads/93_S114_L001_R1_001.fastq/clean**)
 
-> **clean/** folders contain the filtered fasta file for each sample, a histogram file of the sequence distributions before filtering, and a summary of the filtering
+> Note: The **clean/** folders contain the filtered fasta file for each sample, a histogram file of the sequence distributions before filtering, and a summary of the filtering.
 
 8. **Concatenate all the reads together into one fasta file**
 
-> This can be done in other ways but I created a csh and python script to extract and concatenate the files
+> NOTE: This can be done in other ways but I created a **csh** and **python** script to extract and concatenate the files. You might prefer to write your own scripts for these steps. 
 
 **csh extract_fastas.sh**
 
@@ -124,7 +152,7 @@ _Check out what is inside join.py_
 
 * This script will concatenate all the **seq.fna** files into one fasta file which contains all the quality filtered sequences for all of the samples **Sample_dataset/concat.fna**
 
-_Check out what is inside concat_fastas.py_
+_Check out what's is inside **concat_fastas.py**_
  
 <details> 
     
@@ -156,7 +184,7 @@ h.close()
 
 </details>
 
-_Check out what is inside extract_fastas.sh_
+_Check out what's is inside **extract_fastas.sh**_
 
 <details> 
 `cd joined_reads/`
@@ -191,23 +219,43 @@ _Check out what is inside extract_fastas.sh_
 9. **Remove chimeric sequences (runtime ~2 min)**
 
     * **identify_chimeric_seqs.py** [options]
-    * Can look at options @ http://qiime.org/scripts/identify_chimeric_seqs.html
-    * Must have a reference database (e.g. silva or greengenes)
+    * See options @ http://qiime.org/scripts/identify_chimeric_seqs.html
+    * Must have a reference database (e.g. **Silva** or **GreenGenes**)
         * http://greengenes.secondgenome.com/downloads
         * http://www.arb-silva.de/download/archive/qiime/
-            * We are using the latest version of the Silva 16S database
-    * There are many different methods for removing chimeras but we will use the usearch method (usearch6.1 must be installed and renamed usearch61 for this program to work)
-        * We have already installed usearch for you
+            * We are using the **Silva** 16S database
+    * There are many different methods for removing chimeras but we will use the **USEARCH** method (**usearch6.1** must be installed and renamed **usearch61** for this program to work)
+        * We have already installed usearch for you and renamed it
 
 Command line:
-    `identify_chimeric_seqs.py -i concat.fna -m usearch61 -o checked_chimeras/ -r 97_otus_16S.fasta`
+
+`identify_chimeric_seqs.py -i <input_file> -m <method> -o <output_folder> -r <reference_database>`
+
+Cheat:
+<details>
+
+`identify_chimeric_seqs.py -i concat.fna -m usearch61 -o checked_chimeras/ -r 97_otus_16S.fasta`
+
+</details>
 
 10. **Filter the concatenated fasta to remove all identified chimeric sequences**
     * **filter_fasta.py** [options]      
     * See options @ http://qiime.org/scripts/filter_fasta.html
+    * Instructions on chimera checking can be found here: http://qiime.org/tutorials/chimera_checking.html
 
 Command line:
-    `filter_fasta.py -f concat.fna  -s checked_chimeras/chimeras.txt -n -o seqs_chimeras_filtered.fna`
+
+`filter_fasta.py -f <input_fasta> -s <list_seq_identifiers> -n -o <output_file>`
+
+> NOTE: DO NOT FORGET THE **-n**. It tells the script that the list of sequence identifiers you provided with **-s** need to be **REMOVED** not maintained
+
+Cheat:
+
+<details>
+
+`filter_fasta.py -f concat.fna  -s checked_chimeras/chimeras.txt -n -o seqs_chimeras_filtered.fna`
+
+</details>
 
 * produces the filtered fasta file **Sample_dataset/seqs_chimeras_filtered.fna**
 
@@ -219,6 +267,19 @@ Command line:
     * We will use **open reference** OTU picking in Qiime with **UCLUST** using the **Silva** database
         * **pick_open_reference_otus.py** [options]
         * See options @ http://qiime.org/scripts/pick_open_reference_otus.html
+Run **pick_open_reference_otus.py**
+
+Command line:
+
+`pick_open_reference_otus.py -i <input_fasta> -o <output_directory> -r <reference_database> -p <parameters_file>`
+
+Cheat:
+
+<details>
+
+`pick_open_reference_otus.py -i seqs_chimeras_filtered.fna -o OTUs_97 -r 97_otus_16S.fasta -p pick_params_97.txt`
+
+</details>
 
 > **Qiime default clustering method is uclust** 
 
@@ -239,10 +300,74 @@ Command line:
         * otu_table_mc2_w_tax_no_pynast_failures.biom should be used for all subsequent analyses
         * See info on biom files @ http://qiime.org/tutorials/working_with_biom_tables.html
 
+### Part 2: Analyzing an empirical dataset
+
+#### Download Apes/ folder from Google drives: 
+
+Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S
+
+* Because this dataset it much larger we have provided you with the biom table following OTU picking **Step 11**
+
+In **Apes/** folder you should have the files **sample_map.txt**, **rep_set.tre**, **rep_set.fna**, **97_otus_16S.fasta**, **sorted_list.txt**, **pick_params_97.txt** and **otu_table.biom**
+
+* **otu_table.biom** was originally called **otu_table_mc2_w_tax_no_pynast_failures.biom** but I renamed it because that’s a very long file name!
+
+* Remember **otu_table_mc2_w_tax_no_pynast_failures.biom** is the file you obtain from **pick_open_reference_otus.py** that you want to use for subsequent analyses
+
+Use the terminal to go into the **Apes/** folder and launch **macqiime**
+<details>
+
+`cd`
+
+`cd Desktop/`
+
+`cd Apes/`
+
+`macqiime`
+
+</details>
+
+12. **Summarize the biom table to get information about the samples**
+
+* **biom summarize-table** [options]
+
+* Examples @ http://biom-format.org/documentation/summarizing_biom_tables.html
+
+Command line: 
+
+`biom summarize-table -i otu_table.biom -o otu_table_sum.txt`
+
+* Creates a file Apes/otu_table_sum.txt
+    * Open otu_table_sum.txt and look at the information
+
+> Note: Every time you make a new biom table (e.g. Steps 13 & 14) you will want to summarize it so you can check for changes
+
+13. **Remove any sequences coming from contamination (i.e. mitochondrial or chloroplasts) as well as any unassigned reads and summarize the filtered biom file**
+
+> Note: Unassigned reads are reads that did not match to Bacteria or Archaea, and mitochondrial and chloroplast reads are contamination from animals or plants
+
+* **filter_taxa_from_otu_table.py** [options]
+
+* See options @ http://qiime.org/scripts/filter_taxa_from_otu_table.html
+
+Command line: 
+
+`filter_taxa_from_otu_table.py -i otu_table.biom -o otu_table_taxa_filtered.biom -n Unassigned, D_2__Chloroplast, D_4__Mitochondria`
+
+* Produces a new biom table **Apes/otu_table_taxa_filtered.biom**
+
+Now summarize the filtered biom file
+<details>
+
+`biom summarize-table -i otu_table_taxa_filtered.biom -o otu_table_taxa_filtered_sum.txt`
+
+</details>
+
+* Open **otu_table_sum.txt** & **otu_table_taxa_filtered_sum.txt** and compare
+    * You should see a difference in number of observations and the total counts
 
 
 
 
-12. 
 
 
