@@ -123,3 +123,126 @@ _Check out what is inside join.py_
 **python concat_fastas.py**
 
 * This script will concatenate all the **seq.fna** files into one fasta file which contains all the quality filtered sequences for all of the samples **Sample_dataset/concat.fna**
+
+_Check out what is inside concat_fastas.py_
+ 
+<details> 
+    
+`import os`
+
+`liste = os.listdir('joined_reads')`
+ 
+`print liste`
+
+`h=open('concat.fna','w')`
+
+`for folder in liste:`
+	
+    if folder.endswith('fastq'):
+		
+        print folder
+	
+        f=open('joined_reads/' + folder + '/seqs.fna' ,'r'  )
+	
+        for l in f:
+	
+            h.write(l)
+		
+
+        f.close()
+
+
+h.close()
+
+</details>
+
+_Check out what is inside extract_fastas.sh_
+
+<details> 
+`cd joined_reads/`
+
+`set folder = '*.fastq'`
+
+`echo $folder`
+
+`foreach i ($folder)`
+
+    cd $i
+
+    cd clean/
+
+    set files = `ls *.fna`
+
+    echo $files
+
+    foreach k ($files)
+
+        mv -f $k ../
+
+    end
+
+    cd ../../
+
+`end`
+
+</details>
+
+
+9. **Remove chimeric sequences (runtime ~2 min)**
+
+    * **identify_chimeric_seqs.py** [options]
+    * Can look at options @ http://qiime.org/scripts/identify_chimeric_seqs.html
+    * Must have a reference database (e.g. silva or greengenes)
+        * http://greengenes.secondgenome.com/downloads
+        * http://www.arb-silva.de/download/archive/qiime/
+            * We are using the latest version of the Silva 16S database
+    * There are many different methods for removing chimeras but we will use the usearch method (usearch6.1 must be installed and renamed usearch61 for this program to work)
+        * We have already installed usearch for you
+
+Command line:
+    `identify_chimeric_seqs.py -i concat.fna -m usearch61 -o checked_chimeras/ -r 97_otus_16S.fasta`
+
+10. **Filter the concatenated fasta to remove all identified chimeric sequences**
+    * **filter_fasta.py** [options]      
+    * See options @ http://qiime.org/scripts/filter_fasta.html
+
+Command line:
+    `filter_fasta.py -f concat.fna  -s checked_chimeras/chimeras.txt -n -o seqs_chimeras_filtered.fna`
+
+* produces the filtered fasta file **Sample_dataset/seqs_chimeras_filtered.fna**
+
+> Note: There are many other programs for filtering chimeras (see class slides)
+
+11. **Pick OTUs (runtime ~ 5 min)**
+    * To learn about the different OTU picking strategies you can go to http://qiime.org/tutorials/otu_picking.html
+    * With open reference and closed reference OTU picking you need to use a reference database (e.g. **Greengenes**, **RDP**, or **Silva**)
+    * We will use **open reference** OTU picking in Qiime with **UCLUST** using the **Silva** database
+        * **pick_open_reference_otus.py** [options]
+        * See options @ http://qiime.org/scripts/pick_open_reference_otus.html
+
+> **Qiime default clustering method is uclust** 
+
+> **UCLUST may not be the best clustering method (see class slides)**
+
+> **pick_open_reference_otus.py** default removes any OTUs with less than 2 sequences
+>* You can also prefilter to remove anything below a certain identiy threshold (e.g. 60%). This will double the computational time but will remove contamination
+
+
+* Output files from open reference OTU picking
+    * Folder **OTUs_97/**
+        * Folders with OTU picking steps
+        * Folder with taxonomic assignments (uclust_assigned_taxonomy)
+            * Used Silva database for taxonomic assignment (see parameters file pick_params_97.txt)
+        * Folder with pynast aligned sequences (pynast_aligned_seqs)
+        * Alignments are of representative sequences (1 rep. per OTU)
+        * Several .biom files
+        * otu_table_mc2_w_tax_no_pynast_failures.biom should be used for all subsequent analyses
+        * See info on biom files @ http://qiime.org/tutorials/working_with_biom_tables.html
+
+
+
+
+
+12. 
+
+
