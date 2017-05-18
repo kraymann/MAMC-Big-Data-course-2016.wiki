@@ -7,7 +7,7 @@
 
 ### Part 1: Sample dataset
 
-#### 1. Download **Sample_dataset/** folder from Google drives:  
+#### 1. Download **Sample_dataset/** folder from Google drives and put it on the Desktop:  
 
 **Sample_dataset/** contains **concat_fastas.py**, **extract_fastas.sh**, **join.py**, **pick_params_97.txt**, **split_libraries.sh**, **97_otus_16S.fasta**, **consensus_taxonomy_all_levels.txt**, and the folder **reads/**
 
@@ -43,8 +43,9 @@ Click details for cheats:
 
 <details> 
 
-The terminal can be found in the **Applications/utilities** folder
-open it and enter the following command lines:
+The terminal can be found in the **Applications/utilities** folder.
+
+Open it and enter the following command lines:
  
 `cd`
 
@@ -91,7 +92,7 @@ Click details for cheats:
 `macqiime`
 
 </details>
-*
+
 
 #### 6. Join the paired ends (forward and reverse)
 
@@ -161,7 +162,7 @@ Click details for cheats:
 > * The **clean/** folders contain the filtered fasta file for each sample, a histogram file of the sequence distributions before filtering, and a summary of the filtering.
 
 </details>
-*    
+   
 
 #### 8. Concatenate all the reads together into one fasta file
 
@@ -247,7 +248,7 @@ _Click details to check out what's is inside **extract_fastas.sh**_
 `end`
 
 </details>
-*
+
 
 #### 9. Remove chimeric sequences (runtime ~2 min)
 
@@ -270,7 +271,7 @@ Click details for cheats:
 `identify_chimeric_seqs.py -i concat.fna -m usearch61 -o checked_chimeras/ -r 97_otus_16S.fasta`
 
 </details>
-*
+
 
 #### 10. Filter the concatenated fasta to remove all identified chimeric sequences
 * **filter_fasta.py** [options]      
@@ -340,7 +341,7 @@ Click details for cheats:
 
 ### Part 2: Analyzing an empirical dataset
 
-#### Download **Apes/** folder from Google drives: 
+#### Download **Apes/** folder from Google drives and put it on the Desktop: 
 
 Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S rDNA
 
@@ -385,7 +386,7 @@ Click details for cheats:
 `macqiime`
 
 </details>
-*
+
 
 #### 12. Summarize the biom table to get information about the samples
 
@@ -429,7 +430,7 @@ Cheat:
 * Produces a new biom table **Apes/otu_table_taxa_filtered.biom**
 
 </details>
-*
+
 
 #### 14. Summarize the filtered biom file
 
@@ -465,7 +466,7 @@ Click details for cheats:
 `filter_otus_from_otu_table.py -i otu_table_taxa_filtered.biom -n 10 -o otu_table_taxa_otus_filtered.biom`
 
 </details>
-*
+
 
 #### 16. **Summarize the filtered biom table**
 
@@ -501,7 +502,7 @@ Click details for cheats:
 > * Creates a folder Apes/rare_0_20000/ with all the rarified steps
 
 </details>
-*
+
 
 #### 18. Calculate alpha diversity metrics on multiple rarefactions (runtime ~ 2min)
 * **alpha_diversity.py** [options]
@@ -522,7 +523,7 @@ Click details for cheats:
 > * Creates a folder Apes/alpha_rare/ with the alpha diversity metrics calculated on the rarified samples
 
 </details>
-*
+
 
 #### 19. Collate alpha diversity files
 * **collate_alpha.py** [options]
@@ -540,7 +541,7 @@ Click details for cheats:
 > * Creates a folder Apes/alpha_collated/ with all the alpha diversity metrics collated
 
 </details>
-*
+
 
 #### 20. Make rarefaction plots to determine final read depth
 * **make_rarefaction_plots.py** [options]
@@ -643,7 +644,7 @@ Click details for cheats:
 > * Creates a file called Apes/otu_table_sorted10000.txt (tabular txt file)
 
 </details>
-*
+
 
 #### 25. Calculate alpha diversity at final read depth
 * **alpha_diversity.py** [options]
@@ -707,7 +708,7 @@ Click details for cheats:
 `plot_taxa_summary.py -i taxa_summary/otu_table_sorted10000_L6.txt -l genus -o taxa_genus_charts`
 
 </details>
-*
+
 
 #### 28. Plot taxa summary by species at various phylogenetic levels
 * **summarize_taxa_through_plots.py** [options]
@@ -725,7 +726,7 @@ Click details for cheats:
 > * Creates a folder **Apes/taxa_summary_by_species/** with html files (bar and area) plus folders containing pngs, raw data, etc.
 
 </details>
-*
+
 
 #### 29. Make new representative sequence fasta file from the filtered & rarified biom table
 * **filter_fasta.py** [options]
@@ -743,7 +744,7 @@ filter_fasta.py -f rep_set.fna -b otu_table_sorted10000.biom -o final_rep_set100
 > * Creates a new fasta file with representative sequences Apes/ final_rep_set10000.fna
 
 </details>
-*
+
 
 #### 30. Align representative sequences from **Step 29** (runtime ~5-10 minutes)
 * **align_seqs.py** [options]
@@ -763,7 +764,7 @@ Click details for cheats:
 > * PyNAST aligned sequences will go into folder Apes/pynast_aligned/
 
 </details>
-*
+
 
 #### 31. Make phylogenetic tree with representative sequences
 * **make_phylogeny.py** [options]
@@ -804,38 +805,139 @@ Click details for cheats:
 `beta_diversity_through_plots.py -i otu_table_sorted10000.biom -m sample_map.txt -t final_rep_set10000.tre -o Beta_Unifrac_PCoA`
 
 </details>
-*
+
 
 #### 33. Make 2D PCoA plots
 * **make_2d_plots.py** [options]
 * See options @ http://qiime.org/scripts/make_2d_plots.html
 
-make_2d_plots.py -i Beta_Unifrac_PCoA/weighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_weighted -b 'Description','Genus','Category'
+Command line:
 
-make_2d_plots.py -i Beta_Unifrac_PCoA/weighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_weighted -b 'Description','Genus','Category'
+make_2d_plots.py -i <input_file> –m <mapping_file> -o <output_directory> -b <category>
 
-make_2d_plots.py -i Beta_Unifrac_PCoA/unweighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_unweighted -b 'Description','Genus','Category'
+* Creates folders corresponding to the classifcations used (e.g. Description, Genus, Category). You will have a png and eps file for each PCoA plot (axes 1&2, 2&3, and 1&3).
 
-Creates 2 folders Apes/Unifrac_2D_weighted/tmpfDtD3x & Apes/Unifrac_2D_unweighted/tmpojbpx7. Inside these folders are 3 folders corresponding to the classifcations we used (Description, Genus, and Caetgory). You will have a png and eps file for each PCoA plot (axes 1&2, 2&3, and 1&3).
+Click details for cheats:
+
+<details>
+
+Weighted unifrac
+
+`make_2d_plots.py -i Beta_Unifrac_PCoA/weighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_weighted -b 'Description','Genus','Category'`
+
+Weighted unifrac
+
+`make_2d_plots.py -i Beta_Unifrac_PCoA/unweighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_unweighted -b 'Description','Genus','Category'`
+
+</details>
 
 #### 34. Build a UPGMA tree comparing samples
 
-o	upgma_cluster.py [options]
-o	Can see options @ http://qiime.org/scripts/upgma_cluster.html
-•	> upgma_cluster.py -i Beta_Unifrac_PCoA/unweighted_unifrac_dm.txt -o UPGMA_unweighted_unifrac.tree
-•	Creates a tree Apes/UPGMA_unweighted_unifrac.tree
-•	> upgma_cluster.py -i Beta_Unifrac_PCoA/weighted_unifrac_dm.txt -o UPGMA_weighted_unifrac.tree
-•	Creates a tree Apes/UPGMA_weighted_unifrac.tree
-o	You can look at the trees in Seaview or Figtree
+* **upgma_cluster.py** [options]
+* See options @ http://qiime.org/scripts/upgma_cluster.html
+
+Command line:
+
+`upgma_cluster.py -i <input_file> -o <output_tree>`
+
+> NOTE: You can visualize the tree in **Seaview** or **Figtree**
+
+Click details for cheats:
+<details>
+
+`upgma_cluster.py -i Beta_Unifrac_PCoA/unweighted_unifrac_dm.txt -o UPGMA_unweighted_unifrac.tree`
+
+> * Creates a tree **Apes/UPGMA_unweighted_unifrac.tree**
+
+`upgma_cluster.py -i Beta_Unifrac_PCoA/weighted_unifrac_dm.txt -o UPGMA_weighted_unifrac.tree`
+
+> * Creates a tree **Apes/UPGMA_weighted_unifrac.tree**
+
+</details>
 
 #### 35. Calculate Bray Curtis and Jaccard dissimilarity (beta diversity)
+* **beta_diversity.py** [options]
+* See options @ http://qiime.org/scripts/beta_diversity.html
 
-o	beta_diversity.py [options]
-o	Can see options @ http://qiime.org/scripts/beta_diversity.html
-**Note: Bray Curtis will give a warning message: this can be ignored https://github.com/biocore/qiime/issues/1983
+> NOTE: Pass -s option to see available metrics (beta_diversity.py -s)
 
-o	> beta_diversity.py -i otu_table_sorted10000.biom -m bray_curtis,binary_jaccard  -o bray_curtis__jaccard_beta/
-•	Creates a folder Apes/bray_curtis_beta/ with txt file containing dissimilarity matrix
+Command line:
+
+`beta_diversity.py -i <input_biom> -m <methods> -o <output_directory>`
+
+> NOTE: Bray Curtis will give a warning message: this can be ignored https://github.com/biocore/qiime/issues/1983
+
+Click details for cheats:
+
+<details>
+
+`beta_diversity.py -i otu_table_sorted10000.biom -m bray_curtis,binary_jaccard  -o bray_curtis__jaccard_beta/`
+
+> * Creates a folder Apes/bray_curtis_beta/ with txt file containing dissimilarity matrix
+
+</details>
+
+#### 36. Create boxplots to compare distances between categories
+* **make_distance_boxplots.py** [options]
+* See options @ http://qiime.org/scripts/make_distance_boxplots.html
+
+Command line:
+
+`make_distance_boxplots.py -m <mapping_file> -o <output_directory> -d <distance_matrix> -f <category>`
+
+Click details for cheats:
+<details>
+
+`make_distance_boxplots.py -m ../sample_map.txt -o distance_plots -d bray_curtis__jaccard_beta/bray_curtis_otu_table_sorted10000.txt -f "Description"`
+
+</details>
+
+#### 37. Calculate group significance
+* **group_significance.py** [options]
+* See options @ http://qiime.org/scripts/group_significance.html
+
+Command line:
+
+`group_significance.py -i <input_biom> -m <mapping_file> -c <category> -o <output_file>`
+
+Click details for cheats:
+<details>
+
+`group_significance.py -i otu_table_sorted10000.biom -m sample_map.txt -c Description -o group_significance_description.txt`
+
+</details>
+
+#### 38. Calculate changes in differential abundance between species
+
+o	differential_abundance.py [options]
+o	Can see options @ http://qiime.org/scripts/differential_abundance.html
+o	Takes a non-rarified biom table (otu_table_taxa_otus_filtered.biom)
+o	Can only compare two categories at a time
+o	Will have to install some R packages
+o	Follow instructions given by qiime or ask for help
+o	> differential_abundance.py -i otu_table_taxa_otus_filtered.biom -o differential_abund_human_nonhuman.txt -m sample_map.txt -c Category -x human -y non-human
+•	Creates a file Apes/differential_abund_Homo_Pan.txt which we will use later
+**Note: We use these files to do fun things with this in R
+
+#### 39. 34. Determine the core microbiome 
+
+compute_core_microbiome.py [options]
+See options @ http://qiime.org/scripts/compute_core_microbiome.html
+o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Human" -o core_microbiome_human
+•	Creates a folder Apes/core_microbiome_human which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
+•	Open the pdf to look at the plot
+o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Chimp" -o core_microbiome_chimp
+•	Creates a folder Apes/core_microbiome_chimp which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
+•	Open the pdf to look at the plot
+o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Orang" -o core_microbiome_Orang
+•	Creates a folder Apes/core_microbiome_Orang which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
+•	Open the pdf to look at the plot
+o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:gorilla" -o core_microbiome_gorilla
+•	Creates a folder Apes/core_microbiome_gorilla which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
+•	Open the pdf to look at the plot
+o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:bonobo" -o core_microbiome_bonobo
+•	Creates a folder Apes/core_microbiome_bonobo which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
+•	Open the pdf to look at the plot
 
 
  
