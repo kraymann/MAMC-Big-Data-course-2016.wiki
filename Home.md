@@ -665,6 +665,162 @@ Click details for cheats:
 
 </details>
 
+#### 26. Determine the representation of taxonomic groups within each sample
+* **summarize_taxa.py** [options]
+* See options @ http://qiime.org/scripts/summarize_taxa.html
+
+Command line:
+
+`summarize_taxa.py -i <input_biom> -o <output_directory>`
+
+Click details for cheats:
+<details>
+
+`summarize_taxa.py -i otu_table_sorted10000.biom -o taxa_summary`
+
+> * Creates a folder **Apes/taxa_summary/** with contains a txt and biom file for the taxonomic levels (phylum, class, order, family, genus)
+
+</details>
+
+#### 27. Plot taxa summary at various phylogenetic levels (bar & area graphs)
+* **plot_taxa_summary.py** [options]
+* See options @ http://qiime.org/scripts/plot_taxa_summary.html
+* This scripts uses the results from **Step 26** and creates a folder with html files (bar and area graphs) plus folders containing pngs, raw data, etc.
+* You can plot the taxa at different levels
+    * Phylum = L2, Class = L3, Order = L4, Family = L5, Genus = L6
+
+Command line:
+
+`plot_taxa_summary.py -i <input_file> -l <taxa_level> -o <output_directory> `
+
+Click details for cheats:
+<details>
+
+`plot_taxa_summary.py -i taxa_summary/otu_table_sorted10000_L2.txt -l phylum -o taxa_phylum_charts `
+
+`plot_taxa_summary.py -i taxa_summary/otu_table_sorted10000_L3.txt -l class -o taxa_class_charts`
+
+`plot_taxa_summary.py -i taxa_summary/otu_table_sorted10000_L4.txt -l order -o taxa_order_charts`
+
+`plot_taxa_summary.py -i taxa_summary/otu_table_sorted10000_L5.txt -l family -o taxa_family_charts`
+
+`plot_taxa_summary.py -i taxa_summary/otu_table_sorted10000_L6.txt -l genus -o taxa_genus_charts`
+
+</details>
+*
+
+#### 28. Plot taxa summary by species at various phylogenetic levels
+* **summarize_taxa_through_plots.py** [options]
+* See options @ http://qiime.org/scripts/summarize_taxa_through_plots.html
+
+Command line:
+
+`summarize_taxa_through_plots.py -o <output_directory> -i <input_biom> -m <mapping_file> -c <category>`
+
+Click details for cheats:
+<details>
+
+`summarize_taxa_through_plots.py -o taxa_summary_by_species -i otu_table_sorted10000.biom -m sample_map.txt -c Description`
+
+> * Creates a folder **Apes/taxa_summary_by_species/** with html files (bar and area) plus folders containing pngs, raw data, etc.
+
+</details>
+*
+
+#### 29. Make new representative sequence fasta file from the filtered & rarified biom table
+* **filter_fasta.py** [options]
+* See options @ http://qiime.org/scripts/filter_fasta.html
+
+Command line:
+
+`filter_fasta.py -f <rep_set_fasta> -b <sorted_biom> -o <output_fasta>`
+
+Click details for cheats:
+<details>
+
+filter_fasta.py -f rep_set.fna -b otu_table_sorted10000.biom -o final_rep_set10000.fna
+
+> * Creates a new fasta file with representative sequences Apes/ final_rep_set10000.fna
+
+</details>
+*
+
+#### 30. Align representative sequences from **Step 29** (runtime ~5-10 minutes)
+* **align_seqs.py** [options]
+* See options @ http://qiime.org/scripts/align_seqs.html
+
+> NOTE: Qiime default alignment method is PyNAST
+
+Command line: 
+
+`align_seqs.py -i <input_fasta>`
+
+Click details for cheats:
+<details>
+
+`align_seqs.py -i final_rep_set10000.fna`
+
+> * PyNAST aligned sequences will go into folder Apes/pynast_aligned/
+
+</details>
+*
+
+#### 31. Make phylogenetic tree with representative sequences
+* **make_phylogeny.py** [options]
+* See options @ http://qiime.org/scripts/make_phylogeny.html
+
+Command line:
+
+`make_phylogeny.py -i <input_align_fasta> -o <output_tree>`
+
+> You can open the tree in **Seaview** or **FigTree** to visualize
+
+
+Click details for cheats:
+
+<details>
+
+`make_phylogeny.py -i pynast_aligned/final_rep_set10000_aligned.fasta -o final_rep_set10000.tre`
+
+> * Creates a tree **Apes/final_rep_set10000.tre**
+
+</details>
+
+#### 32. Perform Unifrac principle components analysis (PCoA)
+* **beta_diversity_through_plots.py** [options]
+* See options @ http://qiime.org/scripts/beta_diversity_through_plots.html
+
+Command line:
+
+`beta_diversity_through_plots.py -i <input_biom> -m <mapping_file> -t <input_tree> -o <output_directory>`
+
+* Creates matices of unifrac distances as well as emperor html 3D PCoA plots
+* You can open the 3D html plots to view the results in 3D
+    * You can mess around with the settings to look at the results based on metadata parameters (e.g color by)
+
+Click details for cheats:
+<details>
+
+`beta_diversity_through_plots.py -i otu_table_sorted10000.biom -m sample_map.txt -t final_rep_set10000.tre -o Beta_Unifrac_PCoA`
+
+</details>
+*
+
+#### 33. Make 2D PCoA plots
+* **make_2d_plots.py** [options]
+* See options @ http://qiime.org/scripts/make_2d_plots.html
+
+make_2d_plots.py -i Beta_Unifrac_PCoA/weighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_weighted -b 'Description','Genus','Category'
+
+make_2d_plots.py -i Beta_Unifrac_PCoA/weighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_weighted -b 'Description','Genus','Category'
+
+make_2d_plots.py -i Beta_Unifrac_PCoA/unweighted_unifrac_pc.txt –m sample_map.txt -o Unifrac_2D_unweighted -b 'Description','Genus','Category'
+
+Creates 2 folders Apes/Unifrac_2D_weighted/tmpfDtD3x & Apes/Unifrac_2D_unweighted/tmpojbpx7. Inside these folders are 3 folders corresponding to the classifcations we used (Description, Genus, and Caetgory). You will have a png and eps file for each PCoA plot (axes 1&2, 2&3, and 1&3).
+
+
+ 
+
 
 
 
