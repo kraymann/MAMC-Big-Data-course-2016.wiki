@@ -507,9 +507,165 @@ Click details for cheats:
 * **alpha_diversity.py** [options]
 * See options @ http://qiime.org/scripts/alpha_diversity.html
     * We will calculate alpha diversity using the following metrics: **observed otus**, **chao1**, **Faith’s phylogenetic distance (PD_whole_tree)**, and **Shannon’s H**
+   * Details about the alpha diversity measures available in **Qiime** can be found here: http://scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html
 
 Command line:
 
-alpha_diversity.py -i rare_0-20000/ -o alpha_rare/ -t rep_set.tre -m observed_otus,chao1,PD_whole_tree,shannon
+`alpha_diversity.py -i <input_directory> -o <output_directory> -t <input_tree> -m <methods>`
+
+Click details for cheats:
+
+<details>
 
 `alpha_diversity.py -i rare_0-20000/ -o alpha_rare/ -t rep_set.tre -m observed_otus,chao1,PD_whole_tree,shannon`
+
+> * Creates a folder Apes/alpha_rare/ with the alpha diversity metrics calculated on the rarified samples
+
+</details>
+*
+
+#### 19. Collate alpha diversity files
+* **collate_alpha.py** [options]
+* See options @ http://qiime.org/scripts/collate_alpha.html
+
+Command Line
+
+`collate_alpha.py -i <input_directory> -o <output_directory>`
+
+Click details for cheats:
+<details>
+
+`collate_alpha.py -i alpha_rare/ -o alpha_collated/`
+
+> * Creates a folder Apes/alpha_collated/ with all the alpha diversity metrics collated
+
+</details>
+*
+
+#### 20. Make rarefaction plots to determine final read depth
+* **make_rarefaction_plots.py** [options]
+* See options @ http://qiime.org/scripts/make_rarefaction_plots.html
+* You **NEED MAPPING FILE** to run this script!!! 
+* You can find information on the mapping file format here: http://qiime.org/documentation/file_formats.html
+* We have provided you with a mapping file for the dataset: **sample_map.txt**
+
+Command line:
+
+`make_rarefaction_plots.py -i <input_directory> -m <input_mappingfile> -o <output_directory>`
+
+Click details for cheats:
+<details>
+
+`make_rarefaction_plots.py -i alpha_collated/ -m sample_map.txt -o rare_plots`
+
+> * Creates a folder Apes/rare_plots/
+> * In the folder Apes/rare_plots/ you will find an html with all the rarefaction plots as well as a folder average_plots/with the plots in .png format
+
+
+</details>
+*
+
+* You can click on the **html** file and see all the results
+    * You should look at observed_otus based on sample ID and compare this to **otu_table_taxa_otus_filtered_sum.txt**
+        * This will give you an idea of what cutoff to use for your final rarefactions (find a balance between losing some samples and having enough read depth to capture full diversity)
+
+#### 21. Rarify to specified read depth
+* **single_rarefaction.py** [options]
+* See options @ http://qiime.org/scripts/single_rarefaction.html
+* We will choose a read depth of 10,000 (starts to plateau and excludes only 7 samples)
+
+Command line:
+
+`single_rarefaction.py -i <input_biom> -d <#> -o <output_biom>`
+
+Click details for cheats:
+
+<details>
+
+`single_rarefaction.py -i otu_table_taxa_otus_filtered.biom -d 10000 -o otu_table_even10000.biom`
+
+> * Creates rarified biom table **Apes/otu_table_even10000.biom**
+
+</details>
+
+#### 22. Summarize the rarified biom table
+
+Command line:
+
+`biom summarize-table -i <input_biom> -o <output_biom>`
+
+Click details for cheats:
+
+<details>
+
+`biom summarize-table -i otu_table_even10000.biom -o otu_table_even10000_sum.txt`
+
+> * Open summarized biom file Apes/otu_table_even10000_sum.txt (all samples should have 10,000 reads)
+
+</details>
+
+#### 23. Sort OTU table and add taxonomic data
+This will specify the order of your samples for plotting the data
+* We have provided you with a text file with the samples ordered by species: **Apes/sorted_list.txt** (you will need to create this list for your own data)
+
+* **sort_otu_table.py** [options]
+* See options @ http://qiime.org/scripts/sort_otu_table.html
+
+Command line:
+
+`sort_otu_table.py -i <input_biom> -o <output_biom> -l <sorted_list.txt>`
+
+Click details for cheats:
+<details>
+
+`sort_otu_table.py -i otu_table_even10000.biom -o otu_table_sorted10000.biom -l sorted_list.txt`
+
+> * Creates sorted biom file Apes/otu_table_sorted10000.biom
+
+</details>
+
+#### 24. Convert biom file to tabular format
+
+This step creates a tabular OTU table that can be used in other programs
+
+* Get info @ http://biom-format.org/documentation/biom_conversion.html
+
+Command lines:
+
+`biom convert -i <input_biom> -o <output_biom> --to-tsv --table-type="OTU table"`
+
+Click details for cheats:
+
+<details>
+
+`biom convert -i otu_table_sorted10000.biom -o otu_table_sorted10000.txt --to-tsv --table-type="OTU table"`
+
+> * Creates a file called Apes/otu_table_sorted10000.txt (tabular txt file)
+
+</details>
+*
+
+#### 25. Calculate alpha diversity at final read depth
+* **alpha_diversity.py** [options]
+* See options @ http://qiime.org/scripts/alpha_diversity.html
+    * We will calculate alpha diversity using the following metrics: **observed otus**, **chao1**, **Faith’s phylogenetic distance (PD_whole_tree)**, and **Shannon’s H**
+   * Details about the alpha diversity measures available in **Qiime** can be found here: http://scikit-bio.org/docs/latest/generated/skbio.diversity.alpha.html
+
+Command line
+
+`alpha_diversity.py -i <input_biom> -m <methods> -o <output_txt> -t <input_tree>`
+
+Click details for cheats:
+
+<details>
+
+`alpha_diversity.py -i otu_table_sorted10000.biom -m observed_otus,chao1,PD_whole_tree,shannon -o alpha_even10000.txt -t rep_set.tre`
+
+> * Creates a file called **Apes/alpha_even10000.txt** (tabular txt file with a column for each metric)
+
+</details>
+
+
+
+
+
