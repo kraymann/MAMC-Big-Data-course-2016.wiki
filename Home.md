@@ -818,6 +818,25 @@ make_2d_plots.py -i Beta_Unifrac_PCoA/unweighted_unifrac_pc.txt –m sample_map.
 
 Creates 2 folders Apes/Unifrac_2D_weighted/tmpfDtD3x & Apes/Unifrac_2D_unweighted/tmpojbpx7. Inside these folders are 3 folders corresponding to the classifcations we used (Description, Genus, and Caetgory). You will have a png and eps file for each PCoA plot (axes 1&2, 2&3, and 1&3).
 
+#### 34. Build a UPGMA tree comparing samples
+
+o	upgma_cluster.py [options]
+o	Can see options @ http://qiime.org/scripts/upgma_cluster.html
+•	> upgma_cluster.py -i Beta_Unifrac_PCoA/unweighted_unifrac_dm.txt -o UPGMA_unweighted_unifrac.tree
+•	Creates a tree Apes/UPGMA_unweighted_unifrac.tree
+•	> upgma_cluster.py -i Beta_Unifrac_PCoA/weighted_unifrac_dm.txt -o UPGMA_weighted_unifrac.tree
+•	Creates a tree Apes/UPGMA_weighted_unifrac.tree
+o	You can look at the trees in Seaview or Figtree
+
+#### 35. Calculate Bray Curtis and Jaccard dissimilarity (beta diversity)
+
+o	beta_diversity.py [options]
+o	Can see options @ http://qiime.org/scripts/beta_diversity.html
+**Note: Bray Curtis will give a warning message: this can be ignored https://github.com/biocore/qiime/issues/1983
+
+o	> beta_diversity.py -i otu_table_sorted10000.biom -m bray_curtis,binary_jaccard  -o bray_curtis__jaccard_beta/
+•	Creates a folder Apes/bray_curtis_beta/ with txt file containing dissimilarity matrix
+
 
  
 
