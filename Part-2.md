@@ -51,7 +51,7 @@ Click details for cheats:
 </details>
 
 
-#### 12. Summarize the biom table to get information about the samples
+#### 1. Summarize the biom table to get information about the samples
 
 * **biom summarize-table** [options]
 * Examples @ http://biom-format.org/documentation/summarizing_biom_tables.html
@@ -75,7 +75,7 @@ Open the text file and look at the information
 
 > Note: Every time you make a new biom table you will want to summarize it so you can check for changes
 
-#### 13. Remove any sequences coming from contamination (i.e. mitochondrial or chloroplasts) as well as any unassigned reads
+#### 2. Remove any sequences coming from contamination (i.e. mitochondrial or chloroplasts) as well as any unassigned reads
 * **filter_taxa_from_otu_table.py** [options]
 * See options @ http://qiime.org/scripts/filter_taxa_from_otu_table.html
 
@@ -95,7 +95,7 @@ Cheat:
 </details>
 
 
-#### 14. Summarize the filtered biom file
+#### 3. Summarize the filtered biom file
 
 Command line:
 
@@ -112,7 +112,7 @@ Click details for cheats:
 Open the original and the new summarized biom text files and compare them
 * You should see a difference in number of observations and the total counts
 
-#### 15. Remove low abundance sequences (avoid sequencing errors)
+#### 4. Remove low abundance sequences (avoid sequencing errors)
 * **filter_otus_from_otu_table.py** [options]  
 * See options @ http://qiime.org/scripts/filter_otus_from_otu_table.html
 
@@ -131,7 +131,7 @@ Click details for cheats:
 </details>
 
 
-#### 16. **Summarize the filtered biom table**
+#### 5. **Summarize the filtered biom table**
 
 Command line:
 
@@ -149,7 +149,7 @@ Click details for cheats:
 Open the original and the new summarized biom text files and compare them
 * You should see a difference in number of observations and the total counts
 
-#### 17. Rarefy the samples to multiple read depths (runtime ~ 2min)
+#### 6. Rarefy the samples to multiple read depths (runtime ~ 2min)
 * **multiple_rarefactions.py** [options]
 * See options @ http://qiime.org/scripts/multiple_rarefactions.html
 
@@ -167,7 +167,7 @@ Click details for cheats:
 </details>
 
 
-#### 18. Calculate alpha diversity metrics on multiple rarefactions (runtime ~ 2min)
+#### 7. Calculate alpha diversity metrics on multiple rarefactions (runtime ~ 2min)
 * **alpha_diversity.py** [options]
 * See options @ http://qiime.org/scripts/alpha_diversity.html
     * We will calculate alpha diversity using the following metrics: **observed otus**, **chao1**, **Faith’s phylogenetic distance (PD_whole_tree)**, and **Shannon’s H**
@@ -188,7 +188,7 @@ Click details for cheats:
 </details>
 
 
-#### 19. Collate alpha diversity files
+#### 8. Collate alpha diversity files
 * **collate_alpha.py** [options]
 * See options @ http://qiime.org/scripts/collate_alpha.html
 
@@ -206,7 +206,7 @@ Click details for cheats:
 </details>
 
 
-#### 20. Make rarefaction plots to determine final read depth
+#### 9. Make rarefaction plots to determine final read depth
 * **make_rarefaction_plots.py** [options]
 * See options @ http://qiime.org/scripts/make_rarefaction_plots.html
 * You **NEED MAPPING FILE** to run this script!!! 
@@ -233,7 +233,7 @@ Click details for cheats:
     * You should look at observed_otus based on sample ID and compare this to **otu_table_taxa_otus_filtered_sum.txt**
         * This will give you an idea of what cutoff to use for your final rarefactions (find a balance between losing some samples and having enough read depth to capture full diversity)
 
-#### 21. Rarefy to specified read depth
+#### 10. Rarefy to specified read depth
 * **single_rarefaction.py** [options]
 * See options @ http://qiime.org/scripts/single_rarefaction.html
 * We will choose a read depth of 10,000 (starts to plateau and excludes only 7 samples)
@@ -252,7 +252,7 @@ Click details for cheats:
 
 </details>
 
-#### 22. Summarize the rarefied biom table
+#### 11. Summarize the rarefied biom table
 
 Command line:
 
@@ -268,7 +268,7 @@ Click details for cheats:
 
 </details>
 
-#### 23. Sort OTU table and add taxonomic data
+#### 12. Sort OTU table and add taxonomic data
 This will specify the order of your samples for plotting the data
 * We have provided you with a text file with the samples ordered by species: **Apes/sorted_list.txt** (you will need to create this list for your own data)
 
@@ -288,7 +288,7 @@ Click details for cheats:
 
 </details>
 
-#### 24. Convert biom file to tabular format
+#### 13. Convert biom file to tabular format
 
 This step creates a tabular OTU table that can be used in other programs
 
@@ -309,7 +309,7 @@ Click details for cheats:
 </details>
 
 
-#### 25. Calculate alpha diversity at final read depth
+#### 14. Calculate alpha diversity at final read depth
 * **alpha_diversity.py** [options]
 * See options @ http://qiime.org/scripts/alpha_diversity.html
     * We will calculate alpha diversity using the following metrics: **observed otus**, **chao1**, **Faith’s phylogenetic distance (PD_whole_tree)**, and **Shannon’s H**
@@ -329,7 +329,7 @@ Click details for cheats:
 
 </details>
 
-#### 26. Determine the representation of taxonomic groups within each sample
+#### 15. Determine the representation of taxonomic groups within each sample
 * **summarize_taxa.py** [options]
 * See options @ http://qiime.org/scripts/summarize_taxa.html
 
@@ -346,7 +346,7 @@ Click details for cheats:
 
 </details>
 
-#### 27. Plot taxa summary at various phylogenetic levels (bar & area graphs)
+#### 16. Plot taxa summary at various phylogenetic levels (bar & area graphs)
 * **plot_taxa_summary.py** [options]
 * See options @ http://qiime.org/scripts/plot_taxa_summary.html
 * This scripts uses the results from **Step 26** and creates a folder with html files (bar and area graphs) plus folders containing pngs, raw data, etc.
@@ -373,7 +373,7 @@ Click details for cheats:
 </details>
 
 
-#### 28. Plot taxa summary by species at various phylogenetic levels
+#### 17. Plot taxa summary by species at various phylogenetic levels
 * **summarize_taxa_through_plots.py** [options]
 * See options @ http://qiime.org/scripts/summarize_taxa_through_plots.html
 
@@ -391,7 +391,7 @@ Click details for cheats:
 </details>
 
 
-#### 29. Make new representative sequence fasta file from the filtered & rarified biom table
+#### 18. Make new representative sequence fasta file from the filtered & rarified biom table
 * **filter_fasta.py** [options]
 * See options @ http://qiime.org/scripts/filter_fasta.html
 
@@ -409,7 +409,7 @@ filter_fasta.py -f rep_set.fna -b otu_table_sorted10000.biom -o final_rep_set100
 </details>
 
 
-#### 30. Align representative sequences from **Step 29** (runtime ~5-10 minutes)
+#### 19. Align representative sequences from **Step 29** (runtime ~5-10 minutes)
 * **align_seqs.py** [options]
 * See options @ http://qiime.org/scripts/align_seqs.html
 
@@ -429,7 +429,7 @@ Click details for cheats:
 </details>
 
 
-#### 31. Make phylogenetic tree with representative sequences
+#### 20. Make phylogenetic tree with representative sequences
 * **make_phylogeny.py** [options]
 * See options @ http://qiime.org/scripts/make_phylogeny.html
 
@@ -450,7 +450,7 @@ Click details for cheats:
 
 </details>
 
-#### 32. Perform Unifrac principle components analysis (PCoA)
+#### 21. Perform Unifrac principle components analysis (PCoA)
 * **beta_diversity_through_plots.py** [options]
 * See options @ http://qiime.org/scripts/beta_diversity_through_plots.html
 
@@ -470,7 +470,7 @@ Click details for cheats:
 </details>
 
 
-#### 33. Make 2D PCoA plots
+#### 22. Make 2D PCoA plots
 * **make_2d_plots.py** [options]
 * See options @ http://qiime.org/scripts/make_2d_plots.html
 
@@ -494,7 +494,7 @@ Weighted unifrac
 
 </details>
 
-#### 34. Build a UPGMA tree comparing samples
+#### 23. Build a UPGMA tree comparing samples
 
 * **upgma_cluster.py** [options]
 * See options @ http://qiime.org/scripts/upgma_cluster.html
@@ -518,7 +518,7 @@ Click details for cheats:
 
 </details>
 
-#### 35. Calculate Bray Curtis and Jaccard dissimilarity (beta diversity)
+#### 24. Calculate Bray Curtis and Jaccard dissimilarity (beta diversity)
 * **beta_diversity.py** [options]
 * See options @ http://qiime.org/scripts/beta_diversity.html
 
@@ -540,7 +540,7 @@ Click details for cheats:
 
 </details>
 
-#### 36. Create boxplots to compare distances between categories
+#### 25. Create boxplots to compare distances between categories
 * **make_distance_boxplots.py** [options]
 * See options @ http://qiime.org/scripts/make_distance_boxplots.html
 
@@ -555,7 +555,7 @@ Click details for cheats:
 
 </details>
 
-#### 37. Calculate group significance
+#### 26. Calculate group significance
 * **group_significance.py** [options]
 * See options @ http://qiime.org/scripts/group_significance.html
 
@@ -570,7 +570,7 @@ Click details for cheats:
 
 </details>
 
-#### 38. Calculate changes in differential abundance between species (Probably can not perform this step)
+#### 27. Calculate changes in differential abundance between species (Probably can not perform this step)
 
 * **differential_abundance.py** [options]
 * See options @ http://qiime.org/scripts/differential_abundance.html
@@ -600,7 +600,7 @@ Click details for cheats:
 </details>
 
 
-#### 39. Determine the core microbiome 
+#### 28. Determine the core microbiome 
 * **compute_core_microbiome.py** [options]
 * See options @ http://qiime.org/scripts/compute_core_microbiome.html
 * Determine the core microbiome for each species (i.e. Human, Chimp, Gorilla, Bonobo, Orang)
@@ -626,7 +626,7 @@ Click details for cheats:
 
 </details> 
 
-#### 40. Make heat map of presence/absence 
+#### 29. Make heat map of presence/absence 
 * **make_otu_heatmap.py** [options]
 * See options @ http://qiime.org/scripts/make_otu_heatmap.html
 
