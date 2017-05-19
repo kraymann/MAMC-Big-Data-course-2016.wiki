@@ -171,6 +171,7 @@ Click details for cheats:
 First run **extract_fastas.sh** and then run **concat_fastas.py**
 
 Click on details for cheats:
+
 <details>
 
 `csh extract_fastas.sh`
@@ -181,8 +182,11 @@ Click on details for cheats:
 
 * This script will concatenate all the **seq.fna** files into one fasta file which contains all the quality filtered sequences for all of the samples **Sample_dataset/concat.fna**
 
+
 </details>
 *
+
+
 
 _Click details to check out what's is inside **concat_fastas.py**_
  
@@ -486,7 +490,7 @@ Click details for cheats:
 Open the original and the new summarized biom text files and compare them
 * You should see a difference in number of observations and the total counts
 
-#### 17. Rarify the samples to multiple read depths (runtime ~ 2min)
+#### 17. Rarefy the samples to multiple read depths (runtime ~ 2min)
 * **multiple_rarefactions.py** [options]
 * See options @ http://qiime.org/scripts/multiple_rarefactions.html
 
@@ -499,7 +503,7 @@ Click details for cheats:
 
 `multiple_rarefactions.py -i otu_table_taxa_otus_filtered.biom -m 0 -x 20000 -s 1000 -n 5 -o rare_0-20000/`
 
-> * Creates a folder Apes/rare_0_20000/ with all the rarified steps
+> * Creates a folder Apes/rare_0_20000/ with all the rarefied steps
 
 </details>
 
@@ -520,7 +524,7 @@ Click details for cheats:
 
 `alpha_diversity.py -i rare_0-20000/ -o alpha_rare/ -t rep_set.tre -m observed_otus,chao1,PD_whole_tree,shannon`
 
-> * Creates a folder Apes/alpha_rare/ with the alpha diversity metrics calculated on the rarified samples
+> * Creates a folder Apes/alpha_rare/ with the alpha diversity metrics calculated on the rarefied samples
 
 </details>
 
@@ -570,7 +574,7 @@ Click details for cheats:
     * You should look at observed_otus based on sample ID and compare this to **otu_table_taxa_otus_filtered_sum.txt**
         * This will give you an idea of what cutoff to use for your final rarefactions (find a balance between losing some samples and having enough read depth to capture full diversity)
 
-#### 21. Rarify to specified read depth
+#### 21. Rarefy to specified read depth
 * **single_rarefaction.py** [options]
 * See options @ http://qiime.org/scripts/single_rarefaction.html
 * We will choose a read depth of 10,000 (starts to plateau and excludes only 7 samples)
@@ -585,11 +589,11 @@ Click details for cheats:
 
 `single_rarefaction.py -i otu_table_taxa_otus_filtered.biom -d 10000 -o otu_table_even10000.biom`
 
-> * Creates rarified biom table **Apes/otu_table_even10000.biom**
+> * Creates rarefied biom table **Apes/otu_table_even10000.biom**
 
 </details>
 
-#### 22. Summarize the rarified biom table
+#### 22. Summarize the rarefied biom table
 
 Command line:
 
@@ -907,40 +911,245 @@ Click details for cheats:
 
 </details>
 
-#### 38. Calculate changes in differential abundance between species
+#### 38. Calculate changes in differential abundance between species (Probably can not perform this step)
 
-o	differential_abundance.py [options]
-o	Can see options @ http://qiime.org/scripts/differential_abundance.html
-o	Takes a non-rarified biom table (otu_table_taxa_otus_filtered.biom)
-o	Can only compare two categories at a time
-o	Will have to install some R packages
-o	Follow instructions given by qiime or ask for help
-o	> differential_abundance.py -i otu_table_taxa_otus_filtered.biom -o differential_abund_human_nonhuman.txt -m sample_map.txt -c Category -x human -y non-human
-•	Creates a file Apes/differential_abund_Homo_Pan.txt which we will use later
-**Note: We use these files to do fun things with this in R
+* **differential_abundance.py** [options]
+* See options @ http://qiime.org/scripts/differential_abundance.html
+* Need to use a non-rarified biom table (otu_table_taxa_otus_filtered.biom)
+* Can only compare two categories at a time
+* Will have to install some R packages - I don't think the computers will allow you to install but you can try!
 
-#### 39. 34. Determine the core microbiome 
+Install **R** packages:
 
-compute_core_microbiome.py [options]
-See options @ http://qiime.org/scripts/compute_core_microbiome.html
-o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Human" -o core_microbiome_human
-•	Creates a folder Apes/core_microbiome_human which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
-•	Open the pdf to look at the plot
-o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Chimp" -o core_microbiome_chimp
-•	Creates a folder Apes/core_microbiome_chimp which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
-•	Open the pdf to look at the plot
-o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Orang" -o core_microbiome_Orang
-•	Creates a folder Apes/core_microbiome_Orang which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
-•	Open the pdf to look at the plot
-o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:gorilla" -o core_microbiome_gorilla
-•	Creates a folder Apes/core_microbiome_gorilla which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
-•	Open the pdf to look at the plot
-o	> compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:bonobo" -o core_microbiome_bonobo
-•	Creates a folder Apes/core_microbiome_bonobo which contains a pdf showing the number of otus shared (core_otu_size.pdf) as well as a txt files containing the core otus at each percentile
-•	Open the pdf to look at the plot
+* Launch **R** in another terminal and run the command `source("http://bioconductor.org/biocLite.R"); biocLite("metagenomeSeq")`
+	
+Go back to your macqiime terminal and try to run the **differential_abundance.py** script to compare Human vs. non-Human
+
+Command line:
+
+`differential_abundance.py -i o <input_biom> -o <output_file> -m <mapping_file> -c <category> -x <subcategory1> -y <subcategory2>`
+
+> NOTE: We will plot this data in R later. If you can't run the script its ok, we will provide you with the output file.
+
+Click details for cheats:
+<details>
+
+`differential_abundance.py -i otu_table_taxa_otus_filtered.biom -o differential_abund_human_nonhuman.txt -m sample_map.txt -c Category -x Human -y non-Human`
+
+* Creates a file **Apes/differential_abund_Homo_Pan.txt**
+
+</details>
 
 
- 
+#### 39. Determine the core microbiome 
+* **compute_core_microbiome.py** [options]
+* See options @ http://qiime.org/scripts/compute_core_microbiome.html
+* Determine the core microbiome for each species (i.e. Human, Chimp, Gorilla, Bonobo, Orang)
+
+Command line:
+
+`compute_core_microbiome.py -i <input_biom> --mapping_fp <mapping_file> --valid_states <samples_to_retain> -o <output_directory>`
+
+* Creates a folder which contains a pdf showing the number of otus shared (**core_otu_size.pdf**) as well as a txt files containing the core otus at each percentile
+
+Click details for cheats:
+<details>
+
+`compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Human" -o core_microbiome_human`
+
+`compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Chimp" -o core_microbiome_chimp`
+
+`compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Orang" -o core_microbiome_Orang`
+
+`compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Gorilla" -o core_microbiome_gorilla`
+
+`compute_core_microbiome.py -i otu_table_sorted10000.biom --mapping_fp sample_map.txt --valid_states "Description:Bonobo" -o core_microbiome_bonobo`
+
+</details> 
+
+#### 40. Make heat map of presence/absence 
+* **make_otu_heatmap.py** [options]
+* See options @ http://qiime.org/scripts/make_otu_heatmap.html
+
+
+`make_otu_heatmap.py -i <input_biom> -m <mapping_file> -c <category> -t <tree> -o <output_file>`
+
+* You can change colors or plot different taxa later (see options link above)
+
+Click details for cheats:
+<details>
+
+`make_otu_heatmap.py -i otu_table_sorted10000.biom -m sample_map.txt -c Description -t final_rep_set10000.tre -o heatmap.pdf`
+
+> * Creates a file **Apes/heatmap.pdf**
+
+</details>
+
+***
+
+### Part 3: Using Vsearch for chimera checking and OTU clustering
+
+#### 1. Download Vsearch folder from Google drives and save it on the Desktop:
+
+This folder only contains four files **concat.fna**, **mesas-uc2clust**, **97_otus_16S.fasta** and **consensus_taxonomy_all_levels.txt**
+
+Click details to see file information:
+
+<details>
+
+**concat.fna** - Fasta file containing the paired quality filtered reads (obtained from **Qiime** workflow- **Steps 4-6 above**) No chimeras have been removed!
+
+**mesas-uc2clust** is a python script used to convert the vsearch output file **.uc** to a text file
+
+**97_otus_16S.fasta** is the 16S reference database from **Silva**
+
+**consensus_taxonomy_all_levels.txt** is the 16S reference taxonomy database from **Silva**
+
+
+</details> 
+*
+
+We have installed **VSEARCH** for you
+* You can download and install **VSEARCH** here: https://github.com/torognes/vsearch
+
+**VSEARCH is an open source and free of charge multithreaded 64-bit tool for processing and preparing metagenomics, genomics and population genomics nucleotide sequence data (Rognes et al. 2016). It is designed as an alternative to the widely used USEARCH tool (Edgar, 2010).**
+
+
+#### 2. Dereplicate sequences using full-length matching
+* **vsearch -derep_fulllength** [options]
+* See info here: http://drive5.com/usearch/manual6/derep_fulllength.html
+
+Command line:
+
+`vsearch -derep_fulllength <input_fasta> -output <output_fasta> -sizeout -minseqlength <#> -threads <#>`
+
+Click details for cheats:
+<details>
+
+`vsearch -derep_fulllength concat.fna -output apes.unique.fna -sizeout -minseqlength 75 -threads 4`
+
+</details>
+
+#### 3. De novo chimera detection using UCHIME
+* **vsearch -uchime_denovo** [options]
+* See info here: http://drive5.com/usearch/manual6/uchime_denovo.html
+* Use the fasta generated from **Step 2** as input file
+
+Command line:
+
+`vsearch -uchime_denovo <input_fasta> --nonchimeras <output_fasta> -threads <#>`
+
+Click details for cheats:
+<details>
+
+`vsearch -uchime_denovo apes.unique.fna --nonchimeras apes.unique.nochimeras.fasta -threads 4`
+
+</details>
+
+#### 4. Sort sequences by abundance and remove singletons
+* **vsearch -sortbysize** [options]
+* See info here: http://drive5.com/usearch/manual6/sortbysize.html
+* Use the fasta generated from **Step 3** as input file
+
+Command line:
+
+`vsearch -sortbysize <input_fasta> -output <output_fasta> -minsize <#> -threads <#>`
+
+Click details for cheats:
+<details>
+
+`vsearch -sortbysize apes.unique.nochimeras.fasta -output apes.unique.nochimeras.sorted.fasta -minsize 2 -threads 4`
+
+
+</details>
+
+#### 5. Make new directory vsearch_97
+
+`mkdir vsearch_97`
+
+#### 6. Cluster sequences
+* **vsearch -cluster_smallmem** [options]
+* See info here: http://drive5.com/usearch/manual6/cluster_smallmem.html
+* Use the fasta generated from **Step 4** as input file
+
+Command line:
+
+`vsearch -cluster_smallmem <input_fasta>  --id <#> --consout <output_fasta> --usersort -threads <#>`
+
+Click details for cheats:
+
+<details>
+
+`vsearch -cluster_smallmem apes.unique2.nochimeras.sorted.fasta  --id 0.97 --consout Usearch61_vsearch_97/Vsearch_97otus_rep_set.fasta --usersort -threads 4`
+
+</details>
+
+#### 7. Find all sequences with >97% identity to reference sequence in the original read file
+* **vsearch -usearch_global** [options]
+* See info here: http://drive5.com/usearch/manual6/usearch_global.html
+
+Command line:
+
+`vsearch -usearch_global <input_fasta> -db <input_fasta> -id 0.97 -uc <input_uc> -threads <#>`
+
+Click details for cheats:
+
+<details>
+
+`vsearch -usearch_global concat.fna -db vsearch_97/Vsearch_97otus_rep_set.fasta -id 0.97 -uc vsearch_97/apes_vsearch.97map.uc -threads 4`
+
+</details>
+
+#### 8. Convert uc file to text file
+* **python mesas-uc2clust**
+* You can download mesas-uc2clust by entering `wget https://github.com/neufeld/MESaS/raw/master/scripts/mesas-uc2clust` into the command line.
+    * We already provided you with this file
+
+Command line: 
+
+`python mesas-uc2clust <input_uc> <output_txt>`
+
+Click details for cheats:
+
+<details>
+
+`python mesas-uc2clust vsearch_97/apes_vsearch.97map.uc vsearch_97/apes_seqs_97otus.txt`
+
+</details>
+*
+
+**ONCE YOU HAVE DONE ALL THESE STEPS YOU CAN PROCEED TO DO ALL SUBSEQUENT ANALYSES IN QIIME!!!**
+
+**SEE BELOW FOR EXAMPLES OF HOW TO PROCEED.......**
+
+Launch `macqiime`
+
+Assign taxonomy
+
+`assign_taxonomy.py -i vsearch_97/apes_vsearch_97otus_rep_set.fasta -r 97_otus_16S.fasta -t consensus_taxonomy_all_levels.txt -o vsearch_97/assigned_taxonomy`
+
+Make OTU biom table
+
+`make_otu_table.py -i vsearch_97/apes_seqs_97otus.txt -t vsearch_97/assigned_taxonomy/apes_vsearch_97otus_rep_set_tax_assignments.txt -o vsearch_97/otu_table_vsearch_usearch.biom`
+
+Align reference sequences
+
+`parallel_align_seqs_pynast.py -i vsearch_97/vsearch_97otus_rep_set.fasta -o vsearch_97/pynast_aligned_seqs -O 4`
+
+Make phylogeny of reference sequences
+
+`make_phylogeny.py -i vsearch_97/pynast_aligned_seqs/vsearch_97otus_rep_set_aligned.fasta -o vsearch_97/vsearch_rep_set.tre -t fasttree`
+
+**Now you can filter the biom table, rarefy, perform alpha and beta diversity analyses, etc.....**
+
+#### Challange: Compare the number of OTUs generated from Part 1 and Part 3 before and after filtering. 
+
+### And finally, the golden secret, you can use the Qiime script core_diversity_analyses.py to rarefy and perform alpha and beta diversity analyses all in one step!!! Most of the analysis this workflow does by default will not help answer specific questions. It is more of a way to analyze your data at a glace by running every command at once. However, you can change the parameters to make it more complex using a parameters file. See details here: http://qiime.org/scripts/core_diversity_analyses.html!!!!!!
+
+
+
+
+
 
 
 
