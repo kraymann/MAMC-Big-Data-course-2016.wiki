@@ -1,3 +1,7 @@
+
+## Qiime workflow
+***
+
 ### Part 2: Analyzing an empirical dataset
 
 #### Download **Apes/** folder from Google drives and put it on the Desktop: 
