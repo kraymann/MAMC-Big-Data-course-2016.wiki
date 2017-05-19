@@ -4,7 +4,7 @@
 
 ### Part 2: Analyzing an empirical dataset
 
-#### Download **Apes/** folder from Google drives and put it on the Desktop: 
+#### Download **Apes/** folder from Google drives and put it on the Desktop: https://drive.google.com/open?id=0B3bFCUMfGu-ldU8wekJVNXQyNEk
 
 Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S rDNA
 
