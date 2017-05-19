@@ -8,7 +8,7 @@
 
 Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S rDNA
 
-* Because this dataset it much larger we have provided you with files following OTU picking **Step 11**
+* Because this dataset it much larger we have provided you with files following OTU picking in **Part 1: Step 11**
 
 In **Apes/** folder you should have the files **sample_map.txt**, **rep_set.tre**, **rep_set.fna**, **97_otus_16S.fasta**, **sorted_list.txt**, **pick_params_97.txt** and **otu_table.biom**
 
