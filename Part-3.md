@@ -4,7 +4,7 @@
 
 ### Part 3: Using Vsearch for chimera checking and OTU clustering
 
-#### 1. Download Vsearch folder from Google drives and save it on the Desktop:
+#### 1. Download Vsearch folder from Google drives and save it on the Desktop: https://drive.google.com/open?id=0B3bFCUMfGu-lQzJkcXZrMHpyWVk
 
 This folder only contains four files **concat.fna**, **mesas-uc2clust**, **97_otus_16S.fasta** and **consensus_taxonomy_all_levels.txt**
 
