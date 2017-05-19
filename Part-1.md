@@ -5,7 +5,7 @@
 
 ### Part 1: Sample dataset
 
-#### 1. Download **Sample_dataset/** folder from Google drives and put it on the Desktop:  
+#### 1. Download **Sample_dataset/** folder from Google drives and put it on the Desktop:  https://drive.google.com/open?id=0B3bFCUMfGu-lTHNNblUtbUtIOEU
 
 **Sample_dataset/** contains **concat_fastas.py**, **extract_fastas.sh**, **join.py**, **pick_params_97.txt**, **split_libraries.sh**, **97_otus_16S.fasta**, **consensus_taxonomy_all_levels.txt**, and the folder **reads/**
 
