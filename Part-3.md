@@ -1,3 +1,7 @@
+
+## VSEARCH
+***
+
 ### Part 3: Using Vsearch for chimera checking and OTU clustering
 
 #### 1. Download Vsearch folder from Google drives and save it on the Desktop:
