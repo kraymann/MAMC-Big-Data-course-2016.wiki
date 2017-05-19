@@ -1,9 +1,7 @@
 
-***
-# Welcome to the MAMC-Big-Data-course-2017 wiki!
+
 ## Qiime workflow
 ***
-
 
 ### Part 1: Sample dataset
 
