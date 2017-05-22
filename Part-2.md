@@ -6,7 +6,7 @@
 
 #### Download **Apes/** folder from Google drives, unzip it, and put it on the Desktop: https://drive.google.com/open?id=0B3bFCUMfGu-ldU8wekJVNXQyNEk
 
-#### Download **R_scripts/** folder from Google drives, unzip it, and put it on the Desktop: https://drive.google.com/open?id=0B3bFCUMfGu-lX084c0FnUGtmTjg
+#### Download **R_scripts/** folder from Google drives, unzip it, and put it on the Desktop: https://drive.google.com/open?id=0B3bFCUMfGu-lVF9MNmZEcTRjaDA
 
 Now we will analyze a real dataset of the gut microbiomes of humans, chimps, bonobos, gorillas, and orangutans based on the V4 region of 16S rDNA
 
