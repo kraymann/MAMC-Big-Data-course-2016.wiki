@@ -90,7 +90,7 @@ Command line:
 Cheat:
 <details>
 
-`filter_taxa_from_otu_table.py -i otu_table.biom -o otu_table_taxa_filtered.biom -n Unassigned, D_2__Chloroplast, D_4__Mitochondria`
+`filter_taxa_from_otu_table.py -i otu_table.biom -o otu_table_taxa_filtered.biom -n Unassigned,D_2__Chloroplast,D_4__Mitochondria`
 
 * Produces a new biom table **Apes/otu_table_taxa_filtered.biom**
 
