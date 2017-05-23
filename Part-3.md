@@ -95,7 +95,7 @@ Click details for cheats:
 
 <details>
 
-`vsearch -cluster_smallmem apes.unique2.nochimeras.sorted.fasta  --id 0.97 --consout Usearch61_vsearch_97/Vsearch_97otus_rep_set.fasta --usersort -threads 4`
+`vsearch -cluster_smallmem apes.unique2.nochimeras.sorted.fasta  --id 0.97 --consout vsearch_97/Vsearch_97otus_rep_set.fasta --usersort -threads 4`
 
 </details>
 
