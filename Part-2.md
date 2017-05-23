@@ -348,6 +348,15 @@ Click details for cheats:
 
 </details>
 
+
+
+#### Re-download **Apes/** folder from Google drives: https://drive.google.com/open?id=0B3bFCUMfGu-lbWlyUTZva1VtSGc (should contain all the things you completed yesterday) 
+
+#### Re-download R_scripts/ folder from Google drives: https://drive.google.com/open?id=0B3bFCUMfGu-lcHE0ZGFyT1QtQm8 (should contain all the things you completed yesterday)
+
+
+
+
 #### 16. Plot taxa summary at various phylogenetic levels (bar & area graphs)
 * **plot_taxa_summary.py** [options]
 * See options @ http://qiime.org/scripts/plot_taxa_summary.html
