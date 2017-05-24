@@ -1,7 +1,7 @@
 # Practice Dataset
 ### Download the folder Practice_dataset from Google drives: https://drive.google.com/open?id=0B3bFCUMfGu-lWUhQbnRDQ2U1a0U
 
-#### I have given you 10 samples (5 bees honeybees treated with antibiotics and 5 honeybees that were not). Try to analyze the data from start to finish using the things you have learned. 
+#### I have given you 10 samples (5 honeybees treated with antibiotics and 5 honeybees that were not). Try to analyze the data from start to finish using the things you have learned. 
 
 **I provided you with the mapping file, the Silva database files, and the sorted list of samples. You will have to create the parameter file yourself.** 
 
