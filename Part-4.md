@@ -7,4 +7,4 @@
 
 You can do the clustering using VSEARCH or in Qiime (if you have time try both and compare). This dataset is small enough that you could try using the hierarchical clustering method of Mothur implemented in Qiime. I am not sure how long it will take to run though, so it might not be optimal for an in class exercise. 
 
-**Good luck!!! We are here if you get stuck of have any questions!**
+**Good luck!!! We are here if you get stuck or have any questions!**
