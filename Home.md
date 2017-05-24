@@ -10,7 +10,7 @@ kraymann86 at gmail dot com
 
 louismarie dot bobay at gmail dot com
 
-**Click here to download some related articles and other relevant readings:** https://drive.google.com/open?id=0B3bFCUMfGu-lbnc4RHJhLWE3Uzg
+**Click here to download some related articles and other relevant readings:** https://drive.google.com/open?id=0B3bFCUMfGu-lY2V4TVJxR3BJM1k
 
 Here are a few common data visualization tools:
 
