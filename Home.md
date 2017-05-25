@@ -21,3 +21,11 @@ http://kiwi.cs.dal.ca/Software/STAMP
 http://ggplot2.org/
 
 https://huttenhower.sph.harvard.edu/graphlan
+
+### Download slides here
+
+#### Introduction to amplicon sequencing slides:
+
+#### Part 1-Part 3 tutorial slides: https://drive.google.com/open?id=0B3bFCUMfGu-lYktPelRXa2RIajQ
+
+#### Introduction to shotgun metagenomics slides: 
