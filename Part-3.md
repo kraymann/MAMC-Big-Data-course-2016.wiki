@@ -141,11 +141,11 @@ Launch `macqiime`
 
 Assign taxonomy
 
-`assign_taxonomy.py -i vsearch_97/apes_vsearch_97otus_rep_set.fasta -r 97_otus_16S.fasta -t consensus_taxonomy_all_levels.txt -o vsearch_97/assigned_taxonomy`
+`assign_taxonomy.py -i vsearch_97/Vsearch_97otus_rep_set.fasta -r 97_otus_16S.fasta -t consensus_taxonomy_all_levels.txt -o vsearch_97/assigned_taxonomy`
 
 Make OTU biom table
 
-`make_otu_table.py -i vsearch_97/apes_seqs_97otus.txt -t vsearch_97/assigned_taxonomy/apes_vsearch_97otus_rep_set_tax_assignments.txt -o vsearch_97/otu_table_vsearch_usearch.biom`
+`make_otu_table.py -i vsearch_97/apes_seqs_97otus.txt -t vsearch_97/assigned_taxonomy/Vsearch_97otus_rep_set_tax_assignments.txt -o vsearch_97/otu_table_vsearch.biom`
 
 Align reference sequences
 
